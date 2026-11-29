@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits",
+      "url": "https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits",
+      "title": "Keeping docs in sync with code when an agent does the editing",
+      "summary": "Comments, READMEs and instruction files keep saying what was true before an agent edited the code. What a study and two guides say about keeping them honest.",
+      "date_published": "2026-11-29T12:00:00Z",
+      "date_modified": "2026-11-29T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/sunk-cost-in-an-agent-session",
       "url": "https://codecartographer.dev/blog/sunk-cost-in-an-agent-session",
       "title": "Sunk cost in an agent session: when to stop prompting and revert",

@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 15:07:14 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 15:09:11 GMT</lastBuildDate>
+    <item>
+      <title>Keeping docs in sync with code when an agent does the editing</title>
+      <link>https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Comments, READMEs and instruction files keep saying what was true before an agent edited the code. What a study and two guides say about keeping them honest.</description>
+    </item>
     <item>
       <title>Sunk cost in an agent session: when to stop prompting and revert</title>
       <link>https://codecartographer.dev/blog/sunk-cost-in-an-agent-session</link>

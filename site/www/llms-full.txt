@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-11-27.
+> Generated 2026-11-29.
 
 
 ---
@@ -1112,6 +1112,58 @@ Cartographer reads the session history a coding agent keeps and turns it into a 
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Keeping docs in sync with code when an agent does the editing
+URL: https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits
+Description: Comments, READMEs and instruction files keep saying what was true before an agent edited the code. What a study and two guides say about keeping them honest.
+
+## Drift is older than agents
+
+Comments and code have been parting ways for as long as there have been comments. The largest study of it we know of is from 2019, when Wen, Nagy, Bavota and Lanza mined 1.3 billion AST-level changes from the complete history of 1,500 systems to see how code and comments evolve together. According to their data, 13 to 20 percent of code changes trigger a comment change.1 The authors are careful to add that this doesn't imply the remaining 80 percent or so introduce an inconsistency. Plenty of code changes have nothing to say to a comment.1
+
+The finding we keep coming back to is a different one. When a comment did change, 90 percent of the time it was a simultaneous co-evolution with the code, meaning the two changed in the same revision.1 The same team read 500 commits by hand to build a taxonomy of the inconsistencies developers go back and fix later, so the separate repair does happen.1 Set against the nine in ten, though, it's the exception. The moment of the change is the moment.
+
+## Why an agent session moves that moment
+
+None of this changed when agents arrived. What changed is who's present at the moment. When we edit a function ourselves, the comment above it is on the screen. We may not update it, but we see it. When an agent makes the edit, we read the result as a diff, and a diff shows the lines that changed. A docstring three files away that describes the old behaviour isn't in it. Neither is the README paragraph that walks through a flag the agent just renamed. The prose that went stale is exactly the prose that didn't move.
+
+There's a second kind of drift that is new. The instruction file we write for the agent is documentation too, and it drifts the same way. It names a test command that was replaced two sessions ago. It describes a module layout from before the refactor. We wrote it once, and the agent has been reading it at the start of every session since.
+
+## Change the docs in the same change
+
+Google's documentation best practices put the fix where the study points. "Change your documentation in the same CL as the code change," the guide says, because that keeps the docs fresh and gives the reviewer an explanation of what you're doing. It adds that a good reviewer can at least insist that docstrings, header files, README files and any other docs get updated alongside the change.2 For an agent session that translates directly. The prompt that asks for the code change can ask for the doc change in the same breath, and the review of the diff can refuse one without the other.
+
+The guide is just as firm about what's already wrong. Dead docs misinform, they slow people down, and they set a precedent for leaving messes behind in a codebase. Its advice for docs in bad shape is to take it slow, delete what you're certain is wrong first, ignore what's unclear, and default to delete, since stragglers can always be recovered. A small set of fresh and accurate docs is better than a large assembly of documentation in various states of disrepair, and docs work best when they're alive but frequently trimmed, like a bonsai tree.2 We'd rather have a README that says less and is true.
+
+## The instruction file needs the same treatment
+
+Anthropic's documentation for Claude Code says it plainly: Claude treats CLAUDE.md files as context, not enforced configuration, so how the instructions are written affects how reliably they're followed. If two instructions contradict each other, Claude may pick one arbitrarily. The advice is to review CLAUDE.md files, nested ones in subdirectories and the rules directory periodically to remove outdated or conflicting instructions.3 That's documentation drift by another name: an instruction written for the project as it was, read by an agent working on the project as it is.
+
+There's a check for it. The same page describes running /doctor prompt-audit in a session, which has Claude look for problems such as instructions written for older models, references to files or commands that don't exist, and files that contradict each other. You get a report with proposed edits, and nothing in the files changes until you ask.3 A reference to a command that doesn't exist is what drift looks like from the inside.
+
+## The habit we'd keep
+
+Three questions at the end of a session, before the commit. Which prose describes the thing that just changed? Ask the agent, in the same session while it still holds the context, to list every comment, README section and instruction line that mentions the symbols it touched, and to say whether each is still true. Then delete before you add. A stale paragraph removed is worth more than a new paragraph written next to it. And commit the prose with the code, so the record shows they moved together.
+
+None of this is new advice. It's old advice, applied at the one moment the study says comment updates tend to happen.
+
+## Where Cartographer fits
+
+The session already holds the why that documentation is supposed to carry: which prompt asked for the change, what the agent did with it, and what it meant technically. Cartographer reads the session history a coding agent already keeps and tells the session back as a list of moves. Each move records what you did, what happened, and the consequence: the file that changed shape, the test that now passes, the assumption that got baked in. That doesn't update a README for you. It does give you a record to check one against.
+
+## Sources
+
+- Wen, Nagy, Bavota and Lanza. A large-scale empirical study on code-comment inconsistencies. 27th International Conference on Program Comprehension (ICPC), 2019.
+
+- Google. Documentation Best Practices. Google Style Guides.
+
+- Anthropic. How Claude remembers your project. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 
