@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 15:09:11 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 15:09:21 GMT</lastBuildDate>
+    <item>
+      <title>Bus factor when an agent wrote the code: who holds the knowledge?</title>
+      <link>https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Most popular GitHub projects can lose one or two people before they stall. When an agent wrote the code, the count gets stranger. Naur, two studies and docs.</description>
+    </item>
     <item>
       <title>Keeping docs in sync with code when an agent does the editing</title>
       <link>https://codecartographer.dev/blog/documentation-drift-after-an-agent-edits</link>

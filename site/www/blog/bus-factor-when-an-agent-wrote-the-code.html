@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus factor when an agent wrote the code: who holds the knowledge?</title>
+<meta name="description" content="Most popular GitHub projects can lose one or two people before they stall. When an agent wrote the code, the count gets stranger. Naur, two studies and docs.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code">
+<meta property="og:title" content="Bus factor when an agent wrote the code: who holds the knowledge?">
+<meta property="og:description" content="Most popular GitHub projects can lose one or two people before they stall. When an agent wrote the code, the count gets stranger. Naur, two studies and docs.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bus factor when an agent wrote the code: who holds the knowledge?","description":"Most popular GitHub projects can lose one or two people before they stall. When an agent wrote the code, the count gets stranger. Naur, two studies and docs.","url":"https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code","mainEntityOfPage":"https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Bus factor when an agent wrote the code: who holds the knowledge?","item":"https://codecartographer.dev/blog/bus-factor-when-an-agent-wrote-the-code"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Bus factor when an agent wrote the code: who holds the knowledge?</h1>
+  <p class="lead">The bus factor counts the people a project can't lose. When most of the code came out of an agent session, it isn't obvious who's being counted, or what they'd be taking with them.</p>
+  <p class="meta">By Team Cartographer · December 1st 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>What the number counts</h2>
+  <p class="sub">The bus factor, also called the truck factor, is the smallest number of people a project could lose before it stalls. Avelino, Passos, Hora and Valente put it bluntly in their 2016 paper: <a href="https://arxiv.org/abs/1604.06766" rel="noopener">the minimal number of developers that have to be hit by a truck (or quit) before a project is incapacitated</a>. They estimated it for 133 popular GitHub systems and found that the majority, 65 percent, have a truck factor of two or less.<sup><a href="#fn1">1</a></sup> The README of their tool lists the estimates it produced from November 2016 data: <a href="https://github.com/mtov/Truck-Factor" rel="noopener">D3, electron and vue at one</a>, TensorFlow at two, React at four, Rails at eleven.<sup><a href="#fn2">2</a></sup> A low number isn't a scandal. It's what concentrated authorship looks like.</p>
+  <p class="sub">What's worth asking is why losing one person can incapacitate a project at all. The code is still there. Something left with the person that the repository never held.</p>
+
+  <h2>The thing that leaves</h2>
+  <p class="sub">Peter Naur named it in 1985. Programming, he argued, <a href="https://gist.github.com/onlurking/fc5c81d18cfce9ff81bc968a7f342fb1" rel="noopener">"properly should be regarded as an activity by which the programmers form or achieve a certain kind of insight,"</a> a theory of the matters at hand. The programmer who holds the theory "can explain how the solution relates to the affairs of the world that it helps to handle" and "is able to respond constructively to any demand for a modification." The theory isn't in the files. It's "something that could not conceivably be expressed, but is inextricably bound to human beings."<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">Naur followed that to its end. "The death of a program happens when the programmer team possessing its theory is dissolved." Revival is "the rebuilding of its theory by a new programmer team," and doing that "merely from the documentation, is strictly impossible." He'd watched what happens when people without the theory keep changing a program: the changes take on "the character of unintegrated patches on the main part of the program."<sup><a href="#fn3">3</a></sup> Read that way, the bus factor is a count of theory holders, and the study above says that for most popular projects the count is two or less.</p>
+
+  <h2>What an agent does to the count</h2>
+  <p class="sub">Here's where we think the old number stops describing the situation. When an agent writes most of the code, the author of record never formed a theory in Naur's sense. Whatever the agent held, it held for the length of the session. The person who directed it holds a theory in proportion to how much they read, corrected and decided, and when the work went smoothly that's often less than an author would have. Describing a feature and accepting the result isn't the same as having built it. So a solo project built with an agent can have a bus factor of one where the one doesn't fully possess the program either. The code exists. Nobody holds it the way Naur meant. That's a state his essay had no word for, because in 1985 somebody had always written the code.</p>
+  <p class="sub">The record of how it was built is also in one place. Anthropic's documentation for Claude Code says the conversation transcript, meaning messages, tool calls and tool results, is written under <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">the .claude directory in the home directory</a>, the same directory that holds the personal configuration applying to every project on that machine. Auto memory, the notes Claude saves across sessions, lives under the same directory, keyed by the repository path. Transcripts are deleted once they're older than the cleanup period, which defaults to 30 days.<sup><a href="#fn4">4</a></sup> So whatever the agent carries between sessions sits in one person's home directory, and the fullest account of why the code looks the way it does sits there too, on a timer. The bus factor of the record is one, and the one is a laptop.</p>
+
+  <h2>The number is scarier and less useful than it looks</h2>
+  <p class="sub">Before anyone redesigns their team around a count, it's worth reading Rigby, Zhu, Donadelli and Mockus, who studied turnover at Chrome and at a project at Avaya. They quantified how many source files were abandoned when developers left, adapted methods from financial risk analysis to assess how susceptible each project was to turnover, and reached two findings that pull in opposite directions. <a href="https://dl.acm.org/doi/10.1145/2884781.2884851" rel="noopener">Projects were susceptible to losses more than three times larger than the expected loss</a>. And their Monte Carlo simulations suggested that simplistic estimates of the truck factor exaggerate the potential for loss.<sup><a href="#fn5">5</a></sup></p>
+  <p class="sub">The part we'd act on is the mitigation. The authors modified coordination requirements matrices to recommend successors, and having successors reduced the expected loss by as much as 15 percent.<sup><a href="#fn5">5</a></sup> A second person on the file before anyone leaves.</p>
+
+  <h2>Building the theory you didn't write</h2>
+  <p class="sub">If the agent wrote it, the theory has to be acquired on purpose. Naur's own tests are the ones we'd use. Can you explain how the solution relates to the affairs of the world it handles? Could you respond constructively to a request for a modification? Where the answer is no, that's where the next session goes: ask the agent to walk the design, then make the modification yourself. A diff you've read is not a program you hold.</p>
+  <p class="sub">Then do what that study's successors did. Put a second person on it early, and have them read the session, not just the code, because the session is where the decisions were made and the code is only where they landed. Commit the why, since the transcript folder has a 30-day timer and the repository doesn't. And write down which choices were yours and which were the agent's defaults, because the second kind are the ones nobody will be able to explain later.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you did, what happened, what it meant, how you responded. That isn't the theory. Naur is clear that the theory can't be written down. It's the record of the decisions a second person would need to start rebuilding it, and it can only be made while the history still exists.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Avelino, Passos, Hora and Valente. <a href="https://arxiv.org/abs/1604.06766" rel="noopener">A Novel Approach for Estimating Truck Factors</a>. 24th International Conference on Program Comprehension (ICPC), 2016.</li>
+    <li id="fn2"><a href="https://github.com/mtov/Truck-Factor" rel="noopener">Truck-Factor: a tool for estimating the Truck Factor of GitHub projects</a>. README of the mtov/Truck-Factor repository, GitHub.</li>
+    <li id="fn3">Peter Naur. <a href="https://gist.github.com/onlurking/fc5c81d18cfce9ff81bc968a7f342fb1" rel="noopener">Programming as Theory Building</a>. Microprocessing and Microprogramming, 1985. Full text reproduced on GitHub Gist.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">Explore the .claude directory</a>. Claude Code documentation.</li>
+    <li id="fn5">Rigby, Zhu, Donadelli and Mockus. <a href="https://dl.acm.org/doi/10.1145/2884781.2884851" rel="noopener">Quantifying and Mitigating Turnover-Induced Knowledge Loss: Case Studies of Chrome and a Project at Avaya</a>. 38th International Conference on Software Engineering (ICSE), 2016.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
