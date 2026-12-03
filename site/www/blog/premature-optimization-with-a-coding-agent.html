@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premature optimization with a coding agent: ask for right first</title>
+<meta name="description" content="Knuth's 97 percent line was about measuring before tuning. What that, Pike's rules and a performance bug study say about asking an agent for fast before right.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent">
+<meta property="og:title" content="Premature optimization with a coding agent: ask for right first">
+<meta property="og:description" content="Knuth's 97 percent line was about measuring before tuning. What that, Pike's rules and a performance bug study say about asking an agent for fast before right.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Premature optimization with a coding agent: ask for right first","description":"Knuth's 97 percent line was about measuring before tuning. What that, Pike's rules and a performance bug study say about asking an agent for fast before right.","url":"https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent","mainEntityOfPage":"https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Premature optimization with a coding agent: ask for right first","item":"https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Premature optimization with a coding agent: ask for right first</h1>
+  <p class="lead">Knuth's line gets quoted at every code review. It was about the order of the work: right, then measured, then fast. A prompt makes that order easy to skip.</p>
+  <p class="meta">By Team Cartographer · December 3rd 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>What Knuth actually wrote</h2>
+  <p class="sub">The line gets quoted in code review as if it meant "don't bother." It didn't. Donald Knuth wrote it in 1974, in a paper about go to statements, in a passage about programmers spending their time on the speed of code that doesn't matter. The full sentence is <a href="https://gwern.net/doc/cs/algorithm/1974-knuth.pdf" rel="noopener">"We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil,"</a> and the next sentence is the one that gets dropped: "Yet we should not pass up our opportunities in that critical 3%."<sup><a href="#fn1">1</a></sup> He'd also said why the 3 percent has to be found rather than assumed. It's often a mistake to judge in advance which parts of a program are the critical ones, because programmers who had used measurement tools kept finding that "their intuitive guesses fail."<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The advice has three parts, and the famous clause is only the middle one. Don't tune the 97 percent. Do tune the 3 percent. You can't tell which is which without measuring.</p>
+
+  <h2>Pike said it in two rules</h2>
+  <p class="sub">Rob Pike's rules of programming open with the same point, stated for the person at the keyboard. Rule one: <a href="https://users.ece.utexas.edu/~adnan/pike.html" rel="noopener">"You can't tell where a program is going to spend its time."</a> Bottlenecks turn up in surprising places, so don't put in a speed hack until you've proven that's where the bottleneck is. Rule two: "Measure. Don't tune for speed until you've measured, and even then don't unless one part of the code overwhelms the rest."<sup><a href="#fn2">2</a></sup> Both rules are about order. Working code, then a measurement, then a decision about whether tuning is worth it.</p>
+
+  <h2>Where performance bugs come from</h2>
+  <p class="sub">A 2012 study of real performance bugs says why the measurement has to come first. Jin, Song, Shi, Scherpelz and Lu sampled performance bugs from the bug databases of Apache, Chrome, GCC, Mozilla and MySQL and studied how they got in. One of their main findings was that <a href="https://www.doi.org/10.1145/2254064.2254075" rel="noopener">performance bugs are most frequently introduced when the developer's understanding of the workload doesn't match the real workload</a>.<sup><a href="#fn3">3</a></sup> Performance is a property of code meeting a workload, not of code on its own. So an optimization decided before the workload is known is really a guess about the workload, and this study says that's exactly where the bugs come from.</p>
+
+  <h2>What an agent does to the order</h2>
+  <p class="sub">When a person writes the code themselves, that order tends to happen on its own. The plain version gets written first because it's the easiest thing to write. It runs. Somewhere it's slow, that gets noticed, and that spot gets measured and fixed. The slow version exists for a while and gets looked at.</p>
+  <p class="sub">An agent removes the friction that produced that order. "Write a fast parser for this format." "Make sure this is efficient." "Add caching." Those words cost nothing to type, and the agent treats them as requirements. Now the first version that exists is already tuned against a workload nobody has measured, and the tuning is woven through code nobody has read yet. Two things were skipped at once: the check that it's right, and the measurement that would have said whether anything needed to be fast. The second skip makes the first one worse, because a tuned version is harder to read than a plain one.</p>
+  <p class="sub">Anthropic's best practices page for Claude Code describes the first skip. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">"Claude stops when the work looks done. If it has nothing to run that tells it whether the work actually is done, 'looks done' is all it has to go on."</a><sup><a href="#fn4">4</a></sup> "Fast" has no check attached unless you give it one. "Right" can have one: a test, a fixture, an expected output. The same page says to say what "fixed" looks like up front, and that when you have a preference between two reasonable approaches, Claude can't read that from the code, so say so.<sup><a href="#fn4">4</a></sup> "Plain and correct first, tuned only where a measurement says so" is a preference of that kind. Left unsaid, the agent picks.</p>
+
+  <h2>Right, then measured, then fast</h2>
+  <p class="sub">Here's the order we'd hold to in a session. It's Knuth's order with prompts in it.</p>
+  <ul class="list">
+    <li>The first prompt names the behaviour and the check, and says nothing about speed unless speed is a requirement with a number attached. If a request needs to finish in under a second on a million rows, say that. "Efficient" isn't a requirement, it's a mood.</li>
+    <li>Run the plain version on an input shaped like the real one. If nothing is slow, you're done. That's the 97 percent.</li>
+    <li>If something is slow, measure before prompting again. A profile is evidence. Paste it, and the next prompt can be specific: this function is most of the runtime on this input, make it faster without changing these tests.</li>
+    <li>Ask for evidence back. The best practices page says to ask for the command it ran and its output, because "All tests pass" on its own tells you very little.<sup><a href="#fn4">4</a></sup> The same goes for "this should be much faster." A timing before and after, on the same input, is the claim. Anything else is a hope.</li>
+  </ul>
+  <p class="sub">The cost of the wrong order is paid in review. A tuned first draft has two things to check instead of one, and the second can't be checked at all, because there's no measurement to compare it against. Taking the speed words out of the first prompt is the cheapest review there is.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. Read that way, the prompt that asked for "fast" before anything had run is visible as a move, and so is the correction it tends to cost a few turns later. Seeing that once in your own record is usually enough to change the next first prompt.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Donald E. Knuth. <a href="https://gwern.net/doc/cs/algorithm/1974-knuth.pdf" rel="noopener">Structured Programming with go to Statements</a>. Computing Surveys, volume 6, number 4, December 1974. PDF of the article.</li>
+    <li id="fn2">Rob Pike. <a href="https://users.ece.utexas.edu/~adnan/pike.html" rel="noopener">Rob Pike's 5 Rules of Programming</a>. From his Notes on Programming in C, reproduced at the University of Texas at Austin.</li>
+    <li id="fn3">Jin, Song, Shi, Scherpelz and Lu. <a href="https://www.doi.org/10.1145/2254064.2254075" rel="noopener">Understanding and Detecting Real-World Performance Bugs</a>. 33rd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI), 2012.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-01.
+> Generated 2026-12-03.
 
 
 ---
@@ -1112,6 +1112,66 @@ Cartographer reads the session history a coding agent keeps and turns it into a 
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Premature optimization with a coding agent: ask for right first
+URL: https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent
+Description: Knuth's 97 percent line was about measuring before tuning. What that, Pike's rules and a performance bug study say about asking an agent for fast before right.
+
+## What Knuth actually wrote
+
+The line gets quoted in code review as if it meant "don't bother." It didn't. Donald Knuth wrote it in 1974, in a paper about go to statements, in a passage about programmers spending their time on the speed of code that doesn't matter. The full sentence is "We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil," and the next sentence is the one that gets dropped: "Yet we should not pass up our opportunities in that critical 3%."1 He'd also said why the 3 percent has to be found rather than assumed. It's often a mistake to judge in advance which parts of a program are the critical ones, because programmers who had used measurement tools kept finding that "their intuitive guesses fail."1
+
+The advice has three parts, and the famous clause is only the middle one. Don't tune the 97 percent. Do tune the 3 percent. You can't tell which is which without measuring.
+
+## Pike said it in two rules
+
+Rob Pike's rules of programming open with the same point, stated for the person at the keyboard. Rule one: "You can't tell where a program is going to spend its time." Bottlenecks turn up in surprising places, so don't put in a speed hack until you've proven that's where the bottleneck is. Rule two: "Measure. Don't tune for speed until you've measured, and even then don't unless one part of the code overwhelms the rest."2 Both rules are about order. Working code, then a measurement, then a decision about whether tuning is worth it.
+
+## Where performance bugs come from
+
+A 2012 study of real performance bugs says why the measurement has to come first. Jin, Song, Shi, Scherpelz and Lu sampled performance bugs from the bug databases of Apache, Chrome, GCC, Mozilla and MySQL and studied how they got in. One of their main findings was that performance bugs are most frequently introduced when the developer's understanding of the workload doesn't match the real workload.3 Performance is a property of code meeting a workload, not of code on its own. So an optimization decided before the workload is known is really a guess about the workload, and this study says that's exactly where the bugs come from.
+
+## What an agent does to the order
+
+When a person writes the code themselves, that order tends to happen on its own. The plain version gets written first because it's the easiest thing to write. It runs. Somewhere it's slow, that gets noticed, and that spot gets measured and fixed. The slow version exists for a while and gets looked at.
+
+An agent removes the friction that produced that order. "Write a fast parser for this format." "Make sure this is efficient." "Add caching." Those words cost nothing to type, and the agent treats them as requirements. Now the first version that exists is already tuned against a workload nobody has measured, and the tuning is woven through code nobody has read yet. Two things were skipped at once: the check that it's right, and the measurement that would have said whether anything needed to be fast. The second skip makes the first one worse, because a tuned version is harder to read than a plain one.
+
+Anthropic's best practices page for Claude Code describes the first skip. "Claude stops when the work looks done. If it has nothing to run that tells it whether the work actually is done, 'looks done' is all it has to go on."4 "Fast" has no check attached unless you give it one. "Right" can have one: a test, a fixture, an expected output. The same page says to say what "fixed" looks like up front, and that when you have a preference between two reasonable approaches, Claude can't read that from the code, so say so.4 "Plain and correct first, tuned only where a measurement says so" is a preference of that kind. Left unsaid, the agent picks.
+
+## Right, then measured, then fast
+
+Here's the order we'd hold to in a session. It's Knuth's order with prompts in it.
+
+- The first prompt names the behaviour and the check, and says nothing about speed unless speed is a requirement with a number attached. If a request needs to finish in under a second on a million rows, say that. "Efficient" isn't a requirement, it's a mood.
+
+- Run the plain version on an input shaped like the real one. If nothing is slow, you're done. That's the 97 percent.
+
+- If something is slow, measure before prompting again. A profile is evidence. Paste it, and the next prompt can be specific: this function is most of the runtime on this input, make it faster without changing these tests.
+
+- Ask for evidence back. The best practices page says to ask for the command it ran and its output, because "All tests pass" on its own tells you very little.4 The same goes for "this should be much faster." A timing before and after, on the same input, is the claim. Anything else is a hope.
+
+The cost of the wrong order is paid in review. A tuned first draft has two things to check instead of one, and the second can't be checked at all, because there's no measurement to compare it against. Taking the speed words out of the first prompt is the cheapest review there is.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. Read that way, the prompt that asked for "fast" before anything had run is visible as a move, and so is the correction it tends to cost a few turns later. Seeing that once in your own record is usually enough to change the next first prompt.
+
+## Sources
+
+- Donald E. Knuth. Structured Programming with go to Statements. Computing Surveys, volume 6, number 4, December 1974. PDF of the article.
+
+- Rob Pike. Rob Pike's 5 Rules of Programming. From his Notes on Programming in C, reproduced at the University of Texas at Austin.
+
+- Jin, Song, Shi, Scherpelz and Lu. Understanding and Detecting Real-World Performance Bugs. 33rd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI), 2012.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 
