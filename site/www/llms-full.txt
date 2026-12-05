@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-03.
+> Generated 2026-12-05.
 
 
 ---
@@ -1108,6 +1108,68 @@ Cartographer reads the session history a coding agent keeps and turns it into a 
 - Zimmermann, Premraj, Bettenburg, Just, Schr&ouml;ter, Weiss. What Makes a Good Bug Report?. IEEE Transactions on Software Engineering, volume 36, issue 5, 2010.
 
 - Anthropic. Common workflows. Claude Code documentation.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Scope creep inside one agent session: how a small ask grows
+URL: https://codecartographer.dev/blog/scope-creep-inside-one-agent-session
+Description: PMI found 52 percent of projects had scope creep. An agent session has the same problem at a smaller scale: one ask becomes five. How to notice it in time.
+
+## What scope creep is, and isn't
+
+Scope creep is the project management term for work that grows past what was agreed, without anyone agreeing to the growth. The word that matters is agreed. A 2009 paper by Richard and Elizabeth Larson, presented at the Project Management Institute's Global Congress, puts it plainly: scope creep does not occur just because requirements change. The key part is whether changes are authorized or not, and an expansion of scope that's approved isn't scope creep.1 The same paper's list of why it happens starts with an ambiguous or unrefined scope definition and a lack of any formal scope or requirements management.1
+
+So the problem isn't change. Change is normal. The problem is change that nobody looked at and said yes to, with the cost in view.
+
+## How common it is
+
+It's common enough that the institute measures it. A 2018 article in PM Network reported the institute's own survey figure: 52 percent of projects completed in the previous twelve months had experienced scope creep or uncontrolled changes to the project's scope, up from 43 percent five years earlier.2 That's projects with managers, budgets and change control. Half of them grew anyway.
+
+The cost shows up where you'd expect. A 2002 survey study by Zowghi and Nurmuliani, presented at the Asia-Pacific Software Engineering Conference, asked whether the degree of requirements volatility was associated with weaker schedule and cost performance, and concluded that requirements volatility has a significant impact on schedule overrun and cost overrun in software projects.3 Changing what's being built, while it's being built, costs time and money. Nobody who has shipped software will find that surprising. What's worth noticing is how easily the same thing happens at the scale of an afternoon.
+
+## The session-sized version
+
+A session starts with a small ask. Fix the date formatting in the export. Twenty minutes later the export has a new column, the date helper has been moved into a shared module, two other call sites were updated to use it, a test file was renamed, and there's a question pending about whether the CSV writer should handle quoting differently. None of that was in the first prompt. Each step was reasonable on its own. Nobody decided to do all of it.
+
+Here's the part that's easy to get wrong. It's tempting to blame the agent for running off. The vendor's own documentation points the other way, at least for one agent. Anthropic's best practices page for Claude Code says that Claude tends to read a request conservatively and build the smallest thing that satisfies it, since it can't see how much you were hoping for, and that when you want the fuller version you have to say so. The page calls that "telling Claude about scope, which only you know."4 If that's right, then most of the growth in a session comes from the person at the keyboard, one follow-up at a time.
+
+That's what makes it creep rather than a decision. In a project, a scope change goes through someone who weighs it. In a session, you're the requester and the approver at once, and the approval takes no effort. The agent has just shown you the file. You can see the other thing that needs fixing. The prompt is one line. Typing it feels like nothing. Nobody is in the loop to ask whether this is still the job you sat down to do.
+
+## How to notice it happening
+
+The 2009 paper's first cause was an ambiguous scope definition, and that holds at this scale too. If you didn't say what done looks like, you can't tell when you've passed it. Here are the signs we'd watch for.
+
+- Your prompts have started with "also" or "while you're at it" more than once. Each one is a scope change you approved without weighing it.
+
+- The diff touches files you didn't have in mind when you started. That's not always wrong, but it's always worth a look.
+
+- You can no longer say in one sentence what this session is for. The first prompt could.
+
+- You've been in the session long enough that the first prompt has scrolled out of view, and the current work wouldn't make sense to someone who read only that first prompt.
+
+- The agent is asking you questions about parts of the system you hadn't planned to touch today.
+
+The best practices page describes a way to settle scope before the first prompt: ask Claude to interview you until it could write the spec, and it will ask about the parts you haven't pinned down, including what's out of scope, and keep asking until the answers add up to a spec.4 We'd add one habit for the middle of the session. When the "also" prompt is on the tip of your fingers, write it down somewhere other than the prompt box. A notes file, an issue, a line in the commit message. Then finish the first job. The second one is still there, and now it gets its own decision.
+
+The same page notes that the rewind menu can roll the code, the conversation, or both back to an earlier prompt.4 That matters for scope too. If the extra work turned out to be a tangent, you don't have to untangle it from the real fix by hand. You can go back to the prompt where the job was still the job.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. Read in order, the "also" prompts are visible as moves, and so is the gap between the first ask and the last. That's the record a project manager would call a change log. Yours was being written the whole time. It's worth reading once to see how far an afternoon drifted.
+
+## Sources
+
+- Richard Larson and Elizabeth Larson. Top five causes of scope creep ... and what to do about them. Paper presented at PMI Global Congress 2009, North America, Orlando, Florida. Project Management Institute learning library.
+
+- Catherine Elton. Scope Patrol. PM Network, volume 32, number 7, July 2018, reporting PMI's 2018 Pulse of the Profession survey.
+
+- Didar Zowghi and Nur Nurmuliani. A Study of the Impact of Requirements Volatility on Software Project Performance. Ninth Asia-Pacific Software Engineering Conference (APSEC), 2002. Record in the University of Technology Sydney repository.
 
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 

@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/scope-creep-inside-one-agent-session",
+      "url": "https://codecartographer.dev/blog/scope-creep-inside-one-agent-session",
+      "title": "Scope creep inside one agent session: how a small ask grows",
+      "summary": "PMI found 52 percent of projects had scope creep. An agent session has the same problem at a smaller scale: one ask becomes five. How to notice it in time.",
+      "date_published": "2026-12-05T12:00:00Z",
+      "date_modified": "2026-12-05T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent",
       "url": "https://codecartographer.dev/blog/premature-optimization-with-a-coding-agent",
       "title": "Premature optimization with a coding agent: ask for right first",

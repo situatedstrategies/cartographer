@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope creep inside one agent session: how a small ask grows</title>
+<meta name="description" content="PMI found 52 percent of projects had scope creep. An agent session has the same problem at a smaller scale: one ask becomes five. How to notice it in time.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/scope-creep-inside-one-agent-session">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/scope-creep-inside-one-agent-session">
+<meta property="og:title" content="Scope creep inside one agent session: how a small ask grows">
+<meta property="og:description" content="PMI found 52 percent of projects had scope creep. An agent session has the same problem at a smaller scale: one ask becomes five. How to notice it in time.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Scope creep inside one agent session: how a small ask grows","description":"PMI found 52 percent of projects had scope creep. An agent session has the same problem at a smaller scale: one ask becomes five. How to notice it in time.","url":"https://codecartographer.dev/blog/scope-creep-inside-one-agent-session","mainEntityOfPage":"https://codecartographer.dev/blog/scope-creep-inside-one-agent-session","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Scope creep inside one agent session: how a small ask grows","item":"https://codecartographer.dev/blog/scope-creep-inside-one-agent-session"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Scope creep inside one agent session: how a small ask grows</h1>
+  <p class="lead">Project managers have a name for the way a job quietly grows past what was agreed. The same thing happens inside a single agent session, one "while you're at it" at a time, and it leaves the same kind of mess.</p>
+  <p class="meta">By Team Cartographer · December 5th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>What scope creep is, and isn't</h2>
+  <p class="sub">Scope creep is the project management term for work that grows past what was agreed, without anyone agreeing to the growth. The word that matters is agreed. A 2009 paper by Richard and Elizabeth Larson, presented at the Project Management Institute's Global Congress, puts it plainly: <a href="https://www.pmi.org/learning/library/top-five-causes-scope-creep-6675" rel="noopener">scope creep does not occur just because requirements change</a>. The key part is whether changes are authorized or not, and an expansion of scope that's approved isn't scope creep.<sup><a href="#fn1">1</a></sup> The same paper's list of why it happens starts with an ambiguous or unrefined scope definition and a lack of any formal scope or requirements management.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">So the problem isn't change. Change is normal. The problem is change that nobody looked at and said yes to, with the cost in view.</p>
+
+  <h2>How common it is</h2>
+  <p class="sub">It's common enough that the institute measures it. A 2018 article in PM Network reported the institute's own survey figure: <a href="https://www.pmi.org/learning/library/scope-creep-rising-11308" rel="noopener">52 percent of projects completed in the previous twelve months had experienced scope creep or uncontrolled changes to the project's scope</a>, up from 43 percent five years earlier.<sup><a href="#fn2">2</a></sup> That's projects with managers, budgets and change control. Half of them grew anyway.</p>
+  <p class="sub">The cost shows up where you'd expect. A 2002 survey study by Zowghi and Nurmuliani, presented at the Asia-Pacific Software Engineering Conference, asked whether the degree of requirements volatility was associated with weaker schedule and cost performance, and concluded that <a href="https://opus.lib.uts.edu.au/handle/10453/2350" rel="noopener">requirements volatility has a significant impact on schedule overrun and cost overrun</a> in software projects.<sup><a href="#fn3">3</a></sup> Changing what's being built, while it's being built, costs time and money. Nobody who has shipped software will find that surprising. What's worth noticing is how easily the same thing happens at the scale of an afternoon.</p>
+
+  <h2>The session-sized version</h2>
+  <p class="sub">A session starts with a small ask. Fix the date formatting in the export. Twenty minutes later the export has a new column, the date helper has been moved into a shared module, two other call sites were updated to use it, a test file was renamed, and there's a question pending about whether the CSV writer should handle quoting differently. None of that was in the first prompt. Each step was reasonable on its own. Nobody decided to do all of it.</p>
+  <p class="sub">Here's the part that's easy to get wrong. It's tempting to blame the agent for running off. The vendor's own documentation points the other way, at least for one agent. Anthropic's best practices page for Claude Code says that <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude tends to read a request conservatively and build the smallest thing that satisfies it</a>, since it can't see how much you were hoping for, and that when you want the fuller version you have to say so. The page calls that "telling Claude about scope, which only you know."<sup><a href="#fn4">4</a></sup> If that's right, then most of the growth in a session comes from the person at the keyboard, one follow-up at a time.</p>
+  <p class="sub">That's what makes it creep rather than a decision. In a project, a scope change goes through someone who weighs it. In a session, you're the requester and the approver at once, and the approval takes no effort. The agent has just shown you the file. You can see the other thing that needs fixing. The prompt is one line. Typing it feels like nothing. Nobody is in the loop to ask whether this is still the job you sat down to do.</p>
+
+  <h2>How to notice it happening</h2>
+  <p class="sub">The 2009 paper's first cause was an ambiguous scope definition, and that holds at this scale too. If you didn't say what done looks like, you can't tell when you've passed it. Here are the signs we'd watch for.</p>
+  <ul class="list">
+    <li>Your prompts have started with "also" or "while you're at it" more than once. Each one is a scope change you approved without weighing it.</li>
+    <li>The diff touches files you didn't have in mind when you started. That's not always wrong, but it's always worth a look.</li>
+    <li>You can no longer say in one sentence what this session is for. The first prompt could.</li>
+    <li>You've been in the session long enough that the first prompt has scrolled out of view, and the current work wouldn't make sense to someone who read only that first prompt.</li>
+    <li>The agent is asking you questions about parts of the system you hadn't planned to touch today.</li>
+  </ul>
+  <p class="sub">The best practices page describes a way to settle scope before the first prompt: ask Claude to interview you until it could write the spec, and it will ask about the parts you haven't pinned down, including what's out of scope, and keep asking until the answers add up to a spec.<sup><a href="#fn4">4</a></sup> We'd add one habit for the middle of the session. When the "also" prompt is on the tip of your fingers, write it down somewhere other than the prompt box. A notes file, an issue, a line in the commit message. Then finish the first job. The second one is still there, and now it gets its own decision.</p>
+  <p class="sub">The same page notes that the rewind menu can roll the code, the conversation, or both back to an earlier prompt.<sup><a href="#fn4">4</a></sup> That matters for scope too. If the extra work turned out to be a tangent, you don't have to untangle it from the real fix by hand. You can go back to the prompt where the job was still the job.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. Read in order, the "also" prompts are visible as moves, and so is the gap between the first ask and the last. That's the record a project manager would call a change log. Yours was being written the whole time. It's worth reading once to see how far an afternoon drifted.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Richard Larson and Elizabeth Larson. <a href="https://www.pmi.org/learning/library/top-five-causes-scope-creep-6675" rel="noopener">Top five causes of scope creep ... and what to do about them</a>. Paper presented at PMI Global Congress 2009, North America, Orlando, Florida. Project Management Institute learning library.</li>
+    <li id="fn2">Catherine Elton. <a href="https://www.pmi.org/learning/library/scope-creep-rising-11308" rel="noopener">Scope Patrol</a>. PM Network, volume 32, number 7, July 2018, reporting PMI's 2018 Pulse of the Profession survey.</li>
+    <li id="fn3">Didar Zowghi and Nur Nurmuliani. <a href="https://opus.lib.uts.edu.au/handle/10453/2350" rel="noopener">A Study of the Impact of Requirements Volatility on Software Project Performance</a>. Ninth Asia-Pacific Software Engineering Conference (APSEC), 2002. Record in the University of Technology Sydney repository.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
