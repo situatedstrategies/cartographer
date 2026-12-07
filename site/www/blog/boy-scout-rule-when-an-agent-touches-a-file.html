@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The boy scout rule when an agent touches a file: better, or alone</title>
+<meta name="description" content="Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file">
+<meta property="og:title" content="The boy scout rule when an agent touches a file: better, or alone">
+<meta property="og:description" content="Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The boy scout rule when an agent touches a file: better, or alone","description":"Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.","url":"https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file","mainEntityOfPage":"https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"The boy scout rule when an agent touches a file: better, or alone","item":"https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>The boy scout rule when an agent touches a file: better, or alone</h1>
+  <p class="lead">"Leave the code better than you found it" is good advice for a person who owns the file. When an agent is the one touching it, the rule needs a second half: better, or leave it alone, and never both in the same diff.</p>
+  <p class="meta">By Team Cartographer · December 7th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>Where the rule comes from</h2>
+  <p class="sub">The rule has a clear origin. Robert C. Martin's short chapter in <em>97 Things Every Programmer Should Know</em> opens with the Scouts' line, "Always leave the campground cleaner than you found it," and turns it into a rule for code: <a href="https://github.com/97-things/97-things-every-programmer-should-know/blob/master/en/thing_08/README.md" rel="noopener">always check a module in cleaner than when you checked it out</a>.<sup><a href="#fn1">1</a></sup> He's careful about the size of the cleaning. It doesn't have to be perfect, just somewhat better. Improve one variable name. Split one long function in two. Break a circular dependency. And whatever code you add must itself be clean.<sup><a href="#fn1">1</a></sup> The point is the direction, not the distance.</p>
+  <p class="sub">Martin Fowler describes the same habit as opportunistic refactoring, and notes that it's <a href="https://martinfowler.com/bliki/OpportunisticRefactoring.html" rel="noopener">often referred to as following the camp site rule</a>.<sup><a href="#fn2">2</a></sup> Two names, one idea: you were in the file anyway, so leave it a little better.</p>
+
+  <h2>The rule assumed one pair of hands</h2>
+  <p class="sub">Read it again and you'll notice what the rule quietly assumes. The person who notices the mess, the person who cleans it, and the person who answers for the module afterwards are all the same person. That's what makes the cleaning safe. You saw the awkward name because you were reading the function to change it, and you'll be the one reading it next month.</p>
+  <p class="sub">With an agent in the loop, those roles split. The agent reads the file to do the job and sees the mess just as clearly as you would, probably more of it. But you own the module, and you're the one who will be asked why a function moved. So the rule changes from a habit into a decision, and the decision is yours to make out loud.</p>
+  <p class="sub">Which way does the default lean? For one agent we can say, because the vendor says it. Anthropic's best practices page states that <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude tends to read a request conservatively and build the smallest thing that satisfies it</a>, since it can't see how much you were hoping for, and that when you want the fuller version you have to say so.<sup><a href="#fn3">3</a></sup> If that holds, then "leave it alone" is roughly the resting state, and the boy scout rule is something you ask for. The useful question is when.</p>
+
+  <h2>Better, or alone, not both at once</h2>
+  <p class="sub">We'd take the answer from code review practice, because that's where the cost of mixing lands. Google's guide to small changes says it plainly: <a href="https://github.com/google/eng-practices/blob/master/review/developer/small-cls.md" rel="noopener">it's usually best to do refactorings in a separate CL from feature changes or bug fixes</a>. Its example is moving and renaming a class, which should be a different change from fixing a bug in that class, because it's much easier for reviewers to understand each change when they're separate. The guide then allows the small stuff through: a cleanup such as fixing a local variable name can ride inside a feature change or bug fix.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">That's the line we'd draw for an agent too. It's the same boy scout rule, sorted by size. The variable name rides along with the fix. The class move gets its own ask, its own diff and its own commit. If you can't tell which side of the line a cleanup falls on, it's on the big side.</p>
+  <p class="sub">There's a second reason to keep them apart, and it's about the record rather than the reviewer. Kim Herzig and Andreas Zeller studied five open source Java projects and found that <a href="https://www.st.cs.uni-saarland.de/publications/files/herzig-msr-2013.pdf" rel="noopener">up to 15 percent of all bug fixes consisted of multiple tangled changes</a>. Untangling them, they estimated that on average at least 16.6 percent of source files were incorrectly associated with bug reports.<sup><a href="#fn5">5</a></sup> Their concern was research datasets built from version history. The everyday version is simpler. Once a fix and a tidy-up share a commit, the history can no longer tell you which lines were the fix. An agent that cleans as it goes, unasked, writes that kind of history by default.</p>
+
+  <h2>Two prompts instead of one</h2>
+  <p class="sub">So here's how we'd run it. The first ask is the job and nothing else: fix the thing, change nothing unrelated, and if you notice something worth cleaning, list it instead of doing it. Read the diff. Commit it. The second ask, if you want it, is the cleanup on its own: no behavior change, tests stay green, and here's the list. Read that diff too. It'll be easier, because everything in it is supposed to be a no-op, and a no-op is a simple thing to check.</p>
+  <p class="sub">Two small asks cost a little more typing than one. What they buy is two diffs that each answer one question, two commits that each mean one thing, and a review that's actually possible. That's the whole argument for small changes, applied to the campground.</p>
+  <p class="sub">One more thing from the same Anthropic page. Its sample instruction file includes a line that an old directory is still live but its patterns must not be copied into new code, and the page lists, among the things the file should hold, <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">places where the code is misleading: an old pattern that's everywhere but that new code must not copy</a>.<sup><a href="#fn3">3</a></sup> That's the other half of Martin's rule, the part about the code you add being clean, written down where the agent reads it every session. Leave the old mess alone until you decide otherwise. Don't add to it in the meantime.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. A "while you're in there, tidy that" shows up as a move of its own, with its consequence listed, and so does the fix it was attached to. Read back in order, the record shows where a session cleaned and where it only meant to fix. That's worth one look before you decide which of the two prompts to make a habit.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Robert C. Martin. <a href="https://github.com/97-things/97-things-every-programmer-should-know/blob/master/en/thing_08/README.md" rel="noopener">The Boy Scout Rule</a>. In <em>97 Things Every Programmer Should Know</em>, edited by Kevlin Henney, O'Reilly, 2010. Chapter text in the book's open repository on GitHub.</li>
+    <li id="fn2">Martin Fowler. <a href="https://martinfowler.com/bliki/OpportunisticRefactoring.html" rel="noopener">Opportunistic Refactoring</a>. martinfowler.com bliki.</li>
+    <li id="fn3">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+    <li id="fn4">Google. <a href="https://github.com/google/eng-practices/blob/master/review/developer/small-cls.md" rel="noopener">Small CLs</a>. Google Engineering Practices documentation, section "Separate Out Refactorings".</li>
+    <li id="fn5">Kim Herzig and Andreas Zeller. <a href="https://www.st.cs.uni-saarland.de/publications/files/herzig-msr-2013.pdf" rel="noopener">The Impact of Tangled Code Changes</a>. Tenth Working Conference on Mining Software Repositories (MSR), 2013. PDF at the Saarland University software engineering chair.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

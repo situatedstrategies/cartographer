@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 15:05:47 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 15:05:21 GMT</lastBuildDate>
+    <item>
+      <title>The boy scout rule when an agent touches a file: better, or alone</title>
+      <link>https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.</description>
+    </item>
     <item>
       <title>Scope creep inside one agent session: how a small ask grows</title>
       <link>https://codecartographer.dev/blog/scope-creep-inside-one-agent-session</link>

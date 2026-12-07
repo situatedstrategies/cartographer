@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file",
+      "url": "https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file",
+      "title": "The boy scout rule when an agent touches a file: better, or alone",
+      "summary": "Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.",
+      "date_published": "2026-12-07T12:00:00Z",
+      "date_modified": "2026-12-07T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/scope-creep-inside-one-agent-session",
       "url": "https://codecartographer.dev/blog/scope-creep-inside-one-agent-session",
       "title": "Scope creep inside one agent session: how a small ask grows",

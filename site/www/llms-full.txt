@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-05.
+> Generated 2026-12-07.
 
 
 ---
@@ -1112,6 +1112,62 @@ Cartographer reads the session history a coding agent keeps and turns it into a 
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# The boy scout rule when an agent touches a file: better, or alone
+URL: https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file
+Description: Uncle Bob said check a module in cleaner than you found it. Google's review guide says keep the cleanup separate. What that means when an agent touches a file.
+
+## Where the rule comes from
+
+The rule has a clear origin. Robert C. Martin's short chapter in 97 Things Every Programmer Should Know opens with the Scouts' line, "Always leave the campground cleaner than you found it," and turns it into a rule for code: always check a module in cleaner than when you checked it out.1 He's careful about the size of the cleaning. It doesn't have to be perfect, just somewhat better. Improve one variable name. Split one long function in two. Break a circular dependency. And whatever code you add must itself be clean.1 The point is the direction, not the distance.
+
+Martin Fowler describes the same habit as opportunistic refactoring, and notes that it's often referred to as following the camp site rule.2 Two names, one idea: you were in the file anyway, so leave it a little better.
+
+## The rule assumed one pair of hands
+
+Read it again and you'll notice what the rule quietly assumes. The person who notices the mess, the person who cleans it, and the person who answers for the module afterwards are all the same person. That's what makes the cleaning safe. You saw the awkward name because you were reading the function to change it, and you'll be the one reading it next month.
+
+With an agent in the loop, those roles split. The agent reads the file to do the job and sees the mess just as clearly as you would, probably more of it. But you own the module, and you're the one who will be asked why a function moved. So the rule changes from a habit into a decision, and the decision is yours to make out loud.
+
+Which way does the default lean? For one agent we can say, because the vendor says it. Anthropic's best practices page states that Claude tends to read a request conservatively and build the smallest thing that satisfies it, since it can't see how much you were hoping for, and that when you want the fuller version you have to say so.3 If that holds, then "leave it alone" is roughly the resting state, and the boy scout rule is something you ask for. The useful question is when.
+
+## Better, or alone, not both at once
+
+We'd take the answer from code review practice, because that's where the cost of mixing lands. Google's guide to small changes says it plainly: it's usually best to do refactorings in a separate CL from feature changes or bug fixes. Its example is moving and renaming a class, which should be a different change from fixing a bug in that class, because it's much easier for reviewers to understand each change when they're separate. The guide then allows the small stuff through: a cleanup such as fixing a local variable name can ride inside a feature change or bug fix.4
+
+That's the line we'd draw for an agent too. It's the same boy scout rule, sorted by size. The variable name rides along with the fix. The class move gets its own ask, its own diff and its own commit. If you can't tell which side of the line a cleanup falls on, it's on the big side.
+
+There's a second reason to keep them apart, and it's about the record rather than the reviewer. Kim Herzig and Andreas Zeller studied five open source Java projects and found that up to 15 percent of all bug fixes consisted of multiple tangled changes. Untangling them, they estimated that on average at least 16.6 percent of source files were incorrectly associated with bug reports.5 Their concern was research datasets built from version history. The everyday version is simpler. Once a fix and a tidy-up share a commit, the history can no longer tell you which lines were the fix. An agent that cleans as it goes, unasked, writes that kind of history by default.
+
+## Two prompts instead of one
+
+So here's how we'd run it. The first ask is the job and nothing else: fix the thing, change nothing unrelated, and if you notice something worth cleaning, list it instead of doing it. Read the diff. Commit it. The second ask, if you want it, is the cleanup on its own: no behavior change, tests stay green, and here's the list. Read that diff too. It'll be easier, because everything in it is supposed to be a no-op, and a no-op is a simple thing to check.
+
+Two small asks cost a little more typing than one. What they buy is two diffs that each answer one question, two commits that each mean one thing, and a review that's actually possible. That's the whole argument for small changes, applied to the campground.
+
+One more thing from the same Anthropic page. Its sample instruction file includes a line that an old directory is still live but its patterns must not be copied into new code, and the page lists, among the things the file should hold, places where the code is misleading: an old pattern that's everywhere but that new code must not copy.3 That's the other half of Martin's rule, the part about the code you add being clean, written down where the agent reads it every session. Leave the old mess alone until you decide otherwise. Don't add to it in the meantime.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded next. A "while you're in there, tidy that" shows up as a move of its own, with its consequence listed, and so does the fix it was attached to. Read back in order, the record shows where a session cleaned and where it only meant to fix. That's worth one look before you decide which of the two prompts to make a habit.
+
+## Sources
+
+- Robert C. Martin. The Boy Scout Rule. In 97 Things Every Programmer Should Know, edited by Kevlin Henney, O'Reilly, 2010. Chapter text in the book's open repository on GitHub.
+
+- Martin Fowler. Opportunistic Refactoring. martinfowler.com bliki.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+- Google. Small CLs. Google Engineering Practices documentation, section "Separate Out Refactorings".
+
+- Kim Herzig and Andreas Zeller. The Impact of Tangled Code Changes. Tenth Working Conference on Mining Software Repositories (MSR), 2013. PDF at the Saarland University software engineering chair.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 
