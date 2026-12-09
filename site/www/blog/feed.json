@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent",
+      "url": "https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent",
+      "title": "Conway's law for one person and an agent: what shape the code takes",
+      "summary": "Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.",
+      "date_published": "2026-12-09T12:00:00Z",
+      "date_modified": "2026-12-09T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file",
       "url": "https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file",
       "title": "The boy scout rule when an agent touches a file: better, or alone",

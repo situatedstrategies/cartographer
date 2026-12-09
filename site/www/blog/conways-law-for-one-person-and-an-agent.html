@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway's law for one person and an agent: what shape the code takes</title>
+<meta name="description" content="Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent">
+<meta property="og:title" content="Conway's law for one person and an agent: what shape the code takes">
+<meta property="og:description" content="Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Conway's law for one person and an agent: what shape the code takes","description":"Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.","url":"https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent","mainEntityOfPage":"https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Conway's law for one person and an agent: what shape the code takes","item":"https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Conway's law for one person and an agent: what shape the code takes</h1>
+  <p class="lead">Conway's law was written for committees. A team of one person and one coding agent still has a communication structure, and the code still copies it. Here's what that structure looks like, and where the seams end up.</p>
+  <p class="meta">By Team Cartographer · December 9th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+    <h2>What Conway actually wrote</h2>
+  <p class="sub">In 1968 Melvin Conway published a short paper in <em>Datamation</em> called "How Do Committees Invent?". Its thesis is the sentence everyone quotes: <a href="http://www.melconway.com/Home/Committees_Paper.html" rel="noopener">any organization that designs a system (defined broadly) will produce a design whose structure is a copy of the organization's communication structure</a>.<sup><a href="#fn1">1</a></sup> The paper's second point is quoted less often and matters more here. Because the design that occurs first is almost never the best possible, the prevailing system concept may need to change, and so flexibility of organization is important to effective design.<sup><a href="#fn1">1</a></sup> Conway was writing about committees. But the claim doesn't depend on there being many people. It depends on there being communication, and on that communication having a shape.</p>
+
+  <h2>The evidence came from large organizations</h2>
+  <p class="sub">The law stayed a saying for decades. Two studies then put numbers near it. Alan MacCormack, Carliss Baldwin and John Rusnak tested what they called the mirroring hypothesis: that loosely coupled organizations, such as open source communities, will produce more modular designs than tightly coupled commercial firms. They compared matched pairs of software products that serve the same function, one from each kind of organization, and <a href="https://dash.harvard.edu/bitstream/handle/1/34403525/maccormack,baldwin,rusnak_exploring-the-duality.pdf" rel="noopener">in every pair the product from the loosely coupled organization was significantly more modular</a>, by up to a factor of six in how far a design change in one component could propagate to others.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">At Microsoft, Nachiappan Nagappan, Brendan Murphy and Victor Basili built a scheme of organizational metrics and applied it to Windows Vista. The metrics were <a href="https://www.microsoft.com/en-us/research/publication/the-influence-of-organizational-structure-on-software-quality-an-empirical-case-study/" rel="noopener">statistically significant predictors of failure-proneness</a>, and their precision and recall for identifying failure-prone binaries were significantly higher than traditional measures like churn, complexity, coverage, dependencies and pre-release bugs.<sup><a href="#fn3">3</a></sup> Both studies looked at organizations of many people. Read them for the mechanism, though, and they say something smaller. The way the builders talk to each other leaves a mark on the thing built, and the mark is measurable.</p>
+
+  <h2>A team of one has a shape too</h2>
+  <p class="sub">So what's the communication structure when one person builds with a coding agent? It has at least three parts, and for one agent each part is spelled out in the vendor's documentation. There's the main conversation: you and the agent, one context, everything said so far in view. There's the standing note, which in Claude Code is the CLAUDE.md file that Anthropic's documentation says is <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">loaded into every session</a>.<sup><a href="#fn5">5</a></sup> And there are the side conversations. Anthropic's documentation says <a href="https://code.claude.com/docs/en/subagents" rel="noopener">each subagent runs in its own context window</a>, starts fresh and isolated, doesn't see your conversation history or the files already read, and works from a delegation message that summarizes the task. When it finishes, its results return to the main conversation.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">That is an org chart. One long channel, one memo everyone reads on arrival, and a set of contractors who each get a brief and send back a report.</p>
+
+  <h2>What the law predicts about the code</h2>
+  <p class="sub">Put the law and the chart together and predictions fall out. Work done inside one long conversation leans toward coupling. Nothing in that channel requires an interface, because everything built so far sits in the same context and nothing has to be reachable through a defined edge. That's the tightly coupled organization in miniature, and the matched pairs say what to expect from it.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">Work handed to a subagent gets a seam, because the delegation message is the seam. The subagent knows only what the brief says, so whatever it builds has to make sense from that brief.<sup><a href="#fn4">4</a></sup> The session boundary is a seam of the same kind. A fresh session works from the code and the standing note, so whatever lived only in the previous conversation stops shaping the code from that point on.</p>
+  <p class="sub">The Vista result has an echo here too. Organizational facts about a binary picked out the failure-prone ones better than the traditional measures did.<sup><a href="#fn3">3</a></sup> For one person and an agent, the organizational facts about a file are things like how many sessions touched it, how many of those sessions are gone, and whether the one that set its shape left any note behind.</p>
+
+  <h2>Flexibility is cheap here, so use it</h2>
+  <p class="sub">Conway's second point is the practical one. The first design is almost never the best possible, so the organization has to be able to change.<sup><a href="#fn1">1</a></sup> For a company that means a reorganization, which is slow and expensive. For one person and an agent it means choosing, task by task, which channel the work goes through. That costs a sentence. Three habits follow.</p>
+  <ul class="list">
+    <li>Decide the seams before the agent does. If two pieces should be separate modules, build them through separate briefs, in separate sessions or separate subagents, so the structure forces the interface rather than hoping for it.</li>
+    <li>Keep the standing note for what the code can't say. Anthropic's best practices page lists describing your architecture and file layout in CLAUDE.md as old advice, on the grounds that <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude reads the repo itself</a>, and says the file works best when it only holds what Claude couldn't work out from the code.<sup><a href="#fn5">5</a></sup> That's Conway read backwards, and it's right. The code already carries the structure. The note is for the reasons the structure doesn't show.</li>
+    <li>When the design is wrong, change the organization and not just the code. Start a session whose brief is the new shape, instead of asking the conversation that built the old shape to undo it.</li>
+  </ul>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded. The replay lines up every wrapped session in a repo, across agents and branches. Read that way, the sessions are the communication structure Conway was talking about, written down: where a build was split into separate conversations and where it all happened in one. That's the org chart for a team of one, worth a look before deciding where the next seam goes.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+  
+        <li id="fn1">Melvin E. Conway. <a href="http://www.melconway.com/Home/Committees_Paper.html" rel="noopener">How Do Committees Invent?</a>. <em>Datamation</em>, volume 14, number 4, April 1968. Full text on the author's site.</li>
+    <li id="fn2">Alan MacCormack, Carliss Baldwin and John Rusnak. <a href="https://dash.harvard.edu/bitstream/handle/1/34403525/maccormack,baldwin,rusnak_exploring-the-duality.pdf" rel="noopener">Exploring the Duality between Product and Organizational Architectures: A Test of the "Mirroring" Hypothesis</a>. <em>Research Policy</em>, volume 41, issue 8, 2012. PDF in Harvard's DASH repository.</li>
+    <li id="fn3">Nachiappan Nagappan, Brendan Murphy and Victor Basili. <a href="https://www.microsoft.com/en-us/research/publication/the-influence-of-organizational-structure-on-software-quality-an-empirical-case-study/" rel="noopener">The Influence of Organizational Structure on Software Quality: An Empirical Case Study</a>. Microsoft Research technical report MSR-TR-2008-11, 2008.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/subagents" rel="noopener">Subagents</a>. Claude Code documentation.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation, sections "Keep CLAUDE.md short" and "The old advice".</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

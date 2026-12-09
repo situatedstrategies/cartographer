@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-07.
+> Generated 2026-12-09.
 
 
 ---
@@ -670,6 +670,66 @@ Questions about these terms go to support@codecartographer.dev. If the terms cha
 These terms are published by Situated Strategies LLC and were last updated October 8th 2026.
 
 ← PrivacyHome →
+
+---
+
+# Conway's law for one person and an agent: what shape the code takes
+URL: https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent
+Description: Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.
+
+## What Conway actually wrote
+
+In 1968 Melvin Conway published a short paper in Datamation called "How Do Committees Invent?". Its thesis is the sentence everyone quotes: any organization that designs a system (defined broadly) will produce a design whose structure is a copy of the organization's communication structure.1 The paper's second point is quoted less often and matters more here. Because the design that occurs first is almost never the best possible, the prevailing system concept may need to change, and so flexibility of organization is important to effective design.1 Conway was writing about committees. But the claim doesn't depend on there being many people. It depends on there being communication, and on that communication having a shape.
+
+## The evidence came from large organizations
+
+The law stayed a saying for decades. Two studies then put numbers near it. Alan MacCormack, Carliss Baldwin and John Rusnak tested what they called the mirroring hypothesis: that loosely coupled organizations, such as open source communities, will produce more modular designs than tightly coupled commercial firms. They compared matched pairs of software products that serve the same function, one from each kind of organization, and in every pair the product from the loosely coupled organization was significantly more modular, by up to a factor of six in how far a design change in one component could propagate to others.2
+
+At Microsoft, Nachiappan Nagappan, Brendan Murphy and Victor Basili built a scheme of organizational metrics and applied it to Windows Vista. The metrics were statistically significant predictors of failure-proneness, and their precision and recall for identifying failure-prone binaries were significantly higher than traditional measures like churn, complexity, coverage, dependencies and pre-release bugs.3 Both studies looked at organizations of many people. Read them for the mechanism, though, and they say something smaller. The way the builders talk to each other leaves a mark on the thing built, and the mark is measurable.
+
+## A team of one has a shape too
+
+So what's the communication structure when one person builds with a coding agent? It has at least three parts, and for one agent each part is spelled out in the vendor's documentation. There's the main conversation: you and the agent, one context, everything said so far in view. There's the standing note, which in Claude Code is the CLAUDE.md file that Anthropic's documentation says is loaded into every session.5 And there are the side conversations. Anthropic's documentation says each subagent runs in its own context window, starts fresh and isolated, doesn't see your conversation history or the files already read, and works from a delegation message that summarizes the task. When it finishes, its results return to the main conversation.4
+
+That is an org chart. One long channel, one memo everyone reads on arrival, and a set of contractors who each get a brief and send back a report.
+
+## What the law predicts about the code
+
+Put the law and the chart together and predictions fall out. Work done inside one long conversation leans toward coupling. Nothing in that channel requires an interface, because everything built so far sits in the same context and nothing has to be reachable through a defined edge. That's the tightly coupled organization in miniature, and the matched pairs say what to expect from it.2
+
+Work handed to a subagent gets a seam, because the delegation message is the seam. The subagent knows only what the brief says, so whatever it builds has to make sense from that brief.4 The session boundary is a seam of the same kind. A fresh session works from the code and the standing note, so whatever lived only in the previous conversation stops shaping the code from that point on.
+
+The Vista result has an echo here too. Organizational facts about a binary picked out the failure-prone ones better than the traditional measures did.3 For one person and an agent, the organizational facts about a file are things like how many sessions touched it, how many of those sessions are gone, and whether the one that set its shape left any note behind.
+
+## Flexibility is cheap here, so use it
+
+Conway's second point is the practical one. The first design is almost never the best possible, so the organization has to be able to change.1 For a company that means a reorganization, which is slow and expensive. For one person and an agent it means choosing, task by task, which channel the work goes through. That costs a sentence. Three habits follow.
+
+- Decide the seams before the agent does. If two pieces should be separate modules, build them through separate briefs, in separate sessions or separate subagents, so the structure forces the interface rather than hoping for it.
+
+- Keep the standing note for what the code can't say. Anthropic's best practices page lists describing your architecture and file layout in CLAUDE.md as old advice, on the grounds that Claude reads the repo itself, and says the file works best when it only holds what Claude couldn't work out from the code.5 That's Conway read backwards, and it's right. The code already carries the structure. The note is for the reasons the structure doesn't show.
+
+- When the design is wrong, change the organization and not just the code. Start a session whose brief is the new shape, instead of asking the conversation that built the old shape to undo it.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps on your machine and tells each session back as a list of moves: what you asked, what the agent did with it, what that meant technically, and how you responded. The replay lines up every wrapped session in a repo, across agents and branches. Read that way, the sessions are the communication structure Conway was talking about, written down: where a build was split into separate conversations and where it all happened in one. That's the org chart for a team of one, worth a look before deciding where the next seam goes.
+
+## Sources
+
+- Melvin E. Conway. How Do Committees Invent?. Datamation, volume 14, number 4, April 1968. Full text on the author's site.
+
+- Alan MacCormack, Carliss Baldwin and John Rusnak. Exploring the Duality between Product and Organizational Architectures: A Test of the "Mirroring" Hypothesis. Research Policy, volume 41, issue 8, 2012. PDF in Harvard's DASH repository.
+
+- Nachiappan Nagappan, Brendan Murphy and Victor Basili. The Influence of Organizational Structure on Software Quality: An Empirical Case Study. Microsoft Research technical report MSR-TR-2008-11, 2008.
+
+- Anthropic. Subagents. Claude Code documentation.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation, sections "Keep CLAUDE.md short" and "The old advice".
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
 
 ---
 

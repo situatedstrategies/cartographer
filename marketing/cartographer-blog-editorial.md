@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- Conway's law for a team of one person and an agent: what shape the code takes (search: "conway's law")
 - Reading the error message before pasting it: what the text already tells you (search: "how to read error messages")
 
 

@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 15:05:21 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 15:06:37 GMT</lastBuildDate>
+    <item>
+      <title>Conway's law for one person and an agent: what shape the code takes</title>
+      <link>https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Conway said a design copies its organization's communication structure. What that, two studies and Anthropic's docs say about one person building with an agent.</description>
+    </item>
     <item>
       <title>The boy scout rule when an agent touches a file: better, or alone</title>
       <link>https://codecartographer.dev/blog/boy-scout-rule-when-an-agent-touches-a-file</link>
