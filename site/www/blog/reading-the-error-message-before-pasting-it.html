@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the error message before pasting it: what it already says</title>
+<meta name="description" content="Developers do read error messages, and it's as hard as reading code. What that, Python's tutorial and Rust's compiler guide say about reading before pasting.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it">
+<meta property="og:title" content="Reading the error message before pasting it: what it already says">
+<meta property="og:description" content="Developers do read error messages, and it's as hard as reading code. What that, Python's tutorial and Rust's compiler guide say about reading before pasting.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reading the error message before pasting it: what it already says","description":"Developers do read error messages, and it's as hard as reading code. What that, Python's tutorial and Rust's compiler guide say about reading before pasting.","url":"https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it","mainEntityOfPage":"https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Reading the error message before pasting it: what it already says","item":"https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Reading the error message before pasting it: what it already says</h1>
+  <p class="lead">An error message was written by the tool that failed, for the person who has to fix it. We've started reading the whole thing before we paste it into a session, and most of the time it already says where to look.</p>
+  <p class="meta">By Team Cartographer · December 11th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The reflex, and what it skips</h2>
+  <p class="sub">We know the reflex. A command fails, a wall of red lands in the terminal, we select all of it and paste it into the agent with "fix this." Sometimes that works. But it skips a step that used to be the whole job, which is reading the thing. It also means the first reading of the message gets done by something other than us. When the fix comes back, we're judging a fix to a problem we never looked at.</p>
+  <p class="sub">There's a belief under the reflex that nobody reads error messages anyway. The research says otherwise. Titus Barik and colleagues tracked the eyes of 56 participants fixing defects in a Java code base inside Eclipse. They found that <a href="https://static.barik.net/barik/publications/icse2017/PID4655707.pdf" rel="noopener">participants did read error messages</a>, that reading them was about as difficult as reading source code, that how hard the messages were to read predicted how well participants did on the task, and that reading them took 13 to 25 percent of the total task.<sup><a href="#fn1">1</a></sup> So the reading is real work, and it's work that shows up in the result. That's an argument for doing it ourselves, not for skipping it.</p>
+  <p class="sub">The messages themselves have a long record of being blamed. A 2019 working-group report by Brett Becker and colleagues surveyed <a href="https://dl.acm.org/doi/10.1145/3344429.3372508" rel="noopener">more than fifty years of research on the messages compilers and interpreters produce</a>, and offered a set of guidelines curated from that literature, each classified by the type of evidence supporting it.<sup><a href="#fn2">2</a></sup> The field's view is that messages could be better. Our view is that the messages we have are still better than our habit of not reading them.</p>
+
+  <h2>What a traceback is telling you</h2>
+  <p class="sub">Take Python, because its tutorial spells out how to read one. The tutorial says <a href="https://docs.python.org/3/tutorial/errors.html" rel="noopener">the last line of the error message indicates what happened</a>, that the exception type is printed as part of that line, that the rest of the line gives detail, and that the part above shows the context where the exception occurred, in the form of a stack traceback.<sup><a href="#fn3">3</a></sup> That's a reading order. Bottom line first: the type and the detail. Then up through the frames, from where it broke toward where you called it.</p>
+  <p class="sub">For syntax errors, the tutorial says the parser repeats the offending line and displays <a href="https://docs.python.org/3/tutorial/errors.html" rel="noopener">little arrows pointing at the place where the error was detected</a>, and then adds that this is not always the place that needs to be fixed.<sup><a href="#fn3">3</a></sup> Detected is the careful word. The parser tells you where it gave up. The mistake is often just before that.</p>
+  <p class="sub">The interpreter has been getting more specific about where. The Python 3.11 release notes say the interpreter now <a href="https://docs.python.org/3/whatsnew/3.11.html" rel="noopener">points to the exact expression that caused the error</a> instead of just the line, where previous versions pointed to the line and left it ambiguous which object was None.<sup><a href="#fn4">4</a></sup> If you've ever stared at a chained lookup wondering which link was empty, the caret is the answer, and it was sitting in the text you were about to paste unread.</p>
+
+  <h2>A message is built in parts</h2>
+  <p class="sub">Rust's compiler developers write down how a diagnostic is put together. Their guide says <a href="https://rustc-dev-guide.rust-lang.org/diagnostics.html" rel="noopener">the error or warning portion should not suggest how to fix the problem</a>; only the help sub-diagnostic should.<sup><a href="#fn5">5</a></sup> Error codes link to long-form explanations that include an example of how to trigger the error, viewable with the --explain flag or in the error index. And the messages themselves should be succinct, because users see them many times.<sup><a href="#fn5">5</a></sup></p>
+  <p class="sub">So a Rust error isn't one message. It's a statement of what's wrong, a span showing where, notes with context, a help line with a change you could make, and a code that opens a longer essay. Those are different kinds of information, written under different rules. Paste the block whole and we've flattened them into one. Read it and we get to ask questions of each part. Do we agree with the help? Is the note telling us something about our types we didn't know? We find some of the same parts in most compiler output we read, labeled or not.</p>
+
+  <h2>What we do now</h2>
+  <ul class="list">
+    <li>Read the last line, then the first frame that's in our own code. Say what we think happened before asking anyone.</li>
+    <li>Look where the caret points. Then look just before it.</li>
+    <li>If there's a code, open the explanation. It was written for exactly this moment.</li>
+    <li>Then paste. Include the message, and include our reading: the traceback says this is None at that line, and we think it's because of this. A wrong guess is still a better prompt than "fix this," because the answer has to engage with it, and because we'll know whether we were right.</li>
+  </ul>
+  <p class="sub">The eye-tracking study found that reading error messages is hard.<sup><a href="#fn1">1</a></sup> We take that as a reason to practice, not to outsource. The skill carries over to the next message, and to reading what the agent did with this one.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and reads each prompt for what act it performs (build, fix, repair, accept, ask) and what it anchors to, including errors and pasted code. In the replay, a turn that was a pasted error with nothing else attached shows up as a move like any other, with how it turned out judged from the record. Over a build, that's a plain view of how often we handed the reading over, and what happened next.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Titus Barik and colleagues. <a href="https://static.barik.net/barik/publications/icse2017/PID4655707.pdf" rel="noopener">Do Developers Read Compiler Error Messages?</a>. International Conference on Software Engineering (ICSE), 2017. Author's PDF.</li>
+    <li id="fn2">Brett A. Becker and colleagues. <a href="https://dl.acm.org/doi/10.1145/3344429.3372508" rel="noopener">Compiler Error Messages Considered Unhelpful: The Landscape of Text-Based Programming Error Message Research</a>. ITiCSE Working Group Reports, 2019.</li>
+    <li id="fn3">Python Software Foundation. <a href="https://docs.python.org/3/tutorial/errors.html" rel="noopener">8. Errors and Exceptions</a>. The Python Tutorial, sections "Syntax Errors" and "Exceptions".</li>
+    <li id="fn4">Python Software Foundation. <a href="https://docs.python.org/3/whatsnew/3.11.html" rel="noopener">What's New In Python 3.11</a>. Section "PEP 657: Fine-grained error locations in tracebacks".</li>
+    <li id="fn5">Rust Compiler Development Guide. <a href="https://rustc-dev-guide.rust-lang.org/diagnostics.html" rel="noopener">Errors and lints</a>. rust-lang/rustc-dev-guide.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

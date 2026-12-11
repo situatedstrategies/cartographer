@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it",
+      "url": "https://codecartographer.dev/blog/reading-the-error-message-before-pasting-it",
+      "title": "Reading the error message before pasting it: what it already says",
+      "summary": "Developers do read error messages, and it's as hard as reading code. What that, Python's tutorial and Rust's compiler guide say about reading before pasting.",
+      "date_published": "2026-12-11T12:00:00Z",
+      "date_modified": "2026-12-11T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent",
       "url": "https://codecartographer.dev/blog/conways-law-for-one-person-and-an-agent",
       "title": "Conway's law for one person and an agent: what shape the code takes",
