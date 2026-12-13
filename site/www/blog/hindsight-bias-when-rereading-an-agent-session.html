@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight bias when you reread an agent session: it wasn't obvious</title>
+<meta name="description" content="Fischhoff showed knowing the outcome makes the past look likelier, and we don't notice. What that, a 2012 review and the SRE book say about rereading a session.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session">
+<meta property="og:title" content="Hindsight bias when you reread an agent session: it wasn't obvious">
+<meta property="og:description" content="Fischhoff showed knowing the outcome makes the past look likelier, and we don't notice. What that, a 2012 review and the SRE book say about rereading a session.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hindsight bias when you reread an agent session: it wasn't obvious","description":"Fischhoff showed knowing the outcome makes the past look likelier, and we don't notice. What that, a 2012 review and the SRE book say about rereading a session.","url":"https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session","mainEntityOfPage":"https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Hindsight bias when you reread an agent session: it wasn't obvious","item":"https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Hindsight bias when you reread an agent session: it wasn't obvious</h1>
+  <p class="lead">After the build is done, every wrong turn in the transcript looks obvious. The research says that's the reader, not the record. How to reread a session without grading it against an ending you already know.</p>
+  <p class="meta">By Team Cartographer · December 13th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>Why the dead ends look obvious now</h2>
+  <p class="sub">Open a session transcript after the build is done and the wrong turns stand out. The prompt that sent the agent down a path it abandoned an hour later looks careless. The error that got pasted three times looks like something that should have been read once. Rereading starts to feel like grading, and the grades are harsh.</p>
+  <p class="sub">That feeling has a name and a long record. In 1975 Baruch Fischhoff ran experiments in which people judged how likely the possible outcomes of an event were, with some of them told how it had actually turned out. He found that <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1743746/" rel="noopener">outcome knowledge raised judges' estimates of how likely the reported outcome had been</a>, regardless of how likely it really was. The judges were largely unaware of the effect, and they overestimated what they, or others, would have known without the outcome in hand.<sup><a href="#fn1">1</a></sup> Fischhoff argued that this lack of awareness can seriously limit our ability to judge the past or learn from it.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The transcript hasn't changed. The reader has. The reader knows how it ended, and can't fully stop knowing.</p>
+
+  <h2>Three layers of knowing it all along</h2>
+  <p class="sub">A 2012 review by Neal Roese and Kathleen Vohs describes hindsight bias as <a href="https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/2026-01/vohs-et-al-2012-hindsight-bias.pdf" rel="noopener">three levels that stack on each other</a>. Memory distortion is misrecalling your own earlier judgment, the "I said it would happen" level. Inevitability adds beliefs about the world, that the causal forces in play made this outcome predetermined. Foreseeability sits on top of both and adds a belief about yourself, that you personally could have seen it coming.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">Each one has a session-shaped version. Memory distortion is "I knew that approach wouldn't work" about an approach the transcript shows you asked for twice. Inevitability is "that library was always going to break." Foreseeability is "I should have seen it," which is the one that stings, and the one with the least evidence behind it.</p>
+  <p class="sub">The review names two consequences. One is myopia: mistakes in locating a cause, either picking the wrong one or overstating the right one, because the search for other causes gets cut short. The other is overconfidence, unwarranted certainty about your own judgments. The authors argue that hindsight bias undermines learning from experience, because it skews the identification of what truly caused an event.<sup><a href="#fn2">2</a></sup> That's the trap for anyone rereading a session. The point of the reread is to learn, and the bias aims at exactly the learning.</p>
+
+  <h2>The record is a foresight document</h2>
+  <p class="sub">Here's the good news. A transcript is a record written entirely in foresight. Every prompt in it was typed by someone who didn't know what the next tool call would return. If memory distortion is the first level of the bias, a log that doesn't misremember is the first defense. The question to ask at each turn isn't "how could I have missed that" but "what did I know right here, and what did I do with it."</p>
+  <p class="sub">The records do exist, for a while. Anthropic's documentation for Claude Code says <a href="https://code.claude.com/docs/en/sessions" rel="noopener">a session is a saved conversation tied to a project directory</a>, stored locally as JSONL files, with a default retention of 30 days that a settings key can change. The same page says you can export a conversation to your clipboard or a plain-text file, and that branching a session copies the conversation so far and leaves the original intact.<sup><a href="#fn3">3</a></sup> So the foresight document is there. The reading method is what's missing.</p>
+  <p class="sub">One method: read forward, never backward. Start at the first prompt. Before scrolling to the agent's reply, say what you'd expect it to do. Then look. When the two differ, that difference was invisible at the time, and it's the most honest thing the transcript can teach. Reading backward from the failure does the opposite. It turns every earlier turn into a step toward an ending you already know.</p>
+
+  <h2>Borrow the postmortem's rule</h2>
+  <p class="sub">Teams that run incident reviews have been fighting this bias for years, and their rule is worth borrowing even when the team is one person and an agent. Google's book on site reliability engineering says <a href="https://sre.google/sre-book/postmortem-culture/" rel="noopener">a blameless postmortem focuses on identifying the contributing causes of the incident without indicting any individual or team</a> for bad or inappropriate behavior. It assumes that everyone involved had good intentions and did the right thing with the information they had. And since people can't be fixed, the effort goes into fixing the systems and processes that support them.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">"With the information they had" is the whole move. Applied to a session, the contributing causes of a dead end stop being character flaws and start being things you can change: a prompt with no file named, a test that didn't exist yet, an error pasted without being read, a scope that grew by one more ask. Each of those is a system fix, not a verdict on the person who typed it.</p>
+  <p class="sub">Roese and Vohs also report that an intervention which prompts people to consider alternative causal explanations for an outcome can reduce the bias.<sup><a href="#fn2">2</a></sup> That gives the reread a concrete step. For every dead end, write down two other things that could have caused it, and one way the same prompt could have gone right. If you can't, the obvious cause may be the only one you looked for.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and tells each session back to you as a story: what you did, what happened, what it meant, how you responded, with turning points marked. Every move it names has to cite its evidence in the record, which prompt, which error, which repair, which pause, and the appraisal at the end judges every session's moves against the outcome you declared, with evidence. That's a reread anchored to what was in front of you at each turn, which is the one place hindsight has the least room to work.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Baruch Fischhoff. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1743746/" rel="noopener">Hindsight ≠ foresight: the effect of outcome knowledge on judgment under uncertainty</a>. Journal of Experimental Psychology: Human Perception and Performance, 1975; reprinted in Quality and Safety in Health Care, 2003.</li>
+    <li id="fn2">Neal J. Roese and Kathleen D. Vohs. <a href="https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/2026-01/vohs-et-al-2012-hindsight-bias.pdf" rel="noopener">Hindsight Bias</a>. Perspectives on Psychological Science, 2012. Author's PDF.</li>
+    <li id="fn3">Anthropic. <a href="https://code.claude.com/docs/en/sessions" rel="noopener">Manage sessions</a>. Claude Code documentation.</li>
+    <li id="fn4">Google. <a href="https://sre.google/sre-book/postmortem-culture/" rel="noopener">Postmortem Culture: Learning from Failure</a>. Site Reliability Engineering, chapter 15.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

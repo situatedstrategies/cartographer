@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-11.
+> Generated 2026-12-13.
 
 
 ---
@@ -788,6 +788,62 @@ Cartographer reads the session history your coding agent already keeps and reads
 - Rust Compiler Development Guide. Errors and lints. rust-lang/rustc-dev-guide.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Hindsight bias when you reread an agent session: it wasn't obvious
+URL: https://codecartographer.dev/blog/hindsight-bias-when-rereading-an-agent-session
+Description: Fischhoff showed knowing the outcome makes the past look likelier, and we don't notice. What that, a 2012 review and the SRE book say about rereading a session.
+
+## Why the dead ends look obvious now
+
+Open a session transcript after the build is done and the wrong turns stand out. The prompt that sent the agent down a path it abandoned an hour later looks careless. The error that got pasted three times looks like something that should have been read once. Rereading starts to feel like grading, and the grades are harsh.
+
+That feeling has a name and a long record. In 1975 Baruch Fischhoff ran experiments in which people judged how likely the possible outcomes of an event were, with some of them told how it had actually turned out. He found that outcome knowledge raised judges' estimates of how likely the reported outcome had been, regardless of how likely it really was. The judges were largely unaware of the effect, and they overestimated what they, or others, would have known without the outcome in hand.1 Fischhoff argued that this lack of awareness can seriously limit our ability to judge the past or learn from it.1
+
+The transcript hasn't changed. The reader has. The reader knows how it ended, and can't fully stop knowing.
+
+## Three layers of knowing it all along
+
+A 2012 review by Neal Roese and Kathleen Vohs describes hindsight bias as three levels that stack on each other. Memory distortion is misrecalling your own earlier judgment, the "I said it would happen" level. Inevitability adds beliefs about the world, that the causal forces in play made this outcome predetermined. Foreseeability sits on top of both and adds a belief about yourself, that you personally could have seen it coming.2
+
+Each one has a session-shaped version. Memory distortion is "I knew that approach wouldn't work" about an approach the transcript shows you asked for twice. Inevitability is "that library was always going to break." Foreseeability is "I should have seen it," which is the one that stings, and the one with the least evidence behind it.
+
+The review names two consequences. One is myopia: mistakes in locating a cause, either picking the wrong one or overstating the right one, because the search for other causes gets cut short. The other is overconfidence, unwarranted certainty about your own judgments. The authors argue that hindsight bias undermines learning from experience, because it skews the identification of what truly caused an event.2 That's the trap for anyone rereading a session. The point of the reread is to learn, and the bias aims at exactly the learning.
+
+## The record is a foresight document
+
+Here's the good news. A transcript is a record written entirely in foresight. Every prompt in it was typed by someone who didn't know what the next tool call would return. If memory distortion is the first level of the bias, a log that doesn't misremember is the first defense. The question to ask at each turn isn't "how could I have missed that" but "what did I know right here, and what did I do with it."
+
+The records do exist, for a while. Anthropic's documentation for Claude Code says a session is a saved conversation tied to a project directory, stored locally as JSONL files, with a default retention of 30 days that a settings key can change. The same page says you can export a conversation to your clipboard or a plain-text file, and that branching a session copies the conversation so far and leaves the original intact.3 So the foresight document is there. The reading method is what's missing.
+
+One method: read forward, never backward. Start at the first prompt. Before scrolling to the agent's reply, say what you'd expect it to do. Then look. When the two differ, that difference was invisible at the time, and it's the most honest thing the transcript can teach. Reading backward from the failure does the opposite. It turns every earlier turn into a step toward an ending you already know.
+
+## Borrow the postmortem's rule
+
+Teams that run incident reviews have been fighting this bias for years, and their rule is worth borrowing even when the team is one person and an agent. Google's book on site reliability engineering says a blameless postmortem focuses on identifying the contributing causes of the incident without indicting any individual or team for bad or inappropriate behavior. It assumes that everyone involved had good intentions and did the right thing with the information they had. And since people can't be fixed, the effort goes into fixing the systems and processes that support them.4
+
+"With the information they had" is the whole move. Applied to a session, the contributing causes of a dead end stop being character flaws and start being things you can change: a prompt with no file named, a test that didn't exist yet, an error pasted without being read, a scope that grew by one more ask. Each of those is a system fix, not a verdict on the person who typed it.
+
+Roese and Vohs also report that an intervention which prompts people to consider alternative causal explanations for an outcome can reduce the bias.2 That gives the reread a concrete step. For every dead end, write down two other things that could have caused it, and one way the same prompt could have gone right. If you can't, the obvious cause may be the only one you looked for.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps and tells each session back to you as a story: what you did, what happened, what it meant, how you responded, with turning points marked. Every move it names has to cite its evidence in the record, which prompt, which error, which repair, which pause, and the appraisal at the end judges every session's moves against the outcome you declared, with evidence. That's a reread anchored to what was in front of you at each turn, which is the one place hindsight has the least room to work.
+
+## Sources
+
+- Baruch Fischhoff. Hindsight ≠ foresight: the effect of outcome knowledge on judgment under uncertainty. Journal of Experimental Psychology: Human Perception and Performance, 1975; reprinted in Quality and Safety in Health Care, 2003.
+
+- Neal J. Roese and Kathleen D. Vohs. Hindsight Bias. Perspectives on Psychological Science, 2012. Author's PDF.
+
+- Anthropic. Manage sessions. Claude Code documentation.
+
+- Google. Postmortem Culture: Learning from Failure. Site Reliability Engineering, chapter 15.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 
