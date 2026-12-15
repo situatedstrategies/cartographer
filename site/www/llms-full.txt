@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-13.
+> Generated 2026-12-15.
 
 
 ---
@@ -844,6 +844,70 @@ Cartographer reads the session history your coding agent already keeps and tells
 - Google. Postmortem Culture: Learning from Failure. Site Reliability Engineering, chapter 15.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Goodhart's law when the agent's target is a passing test suite
+URL: https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite
+Description: Strathern's line, a taxonomy of how proxies fail, a coverage study and Anthropic's own docs on what changes when "make the tests pass" becomes the goal.
+
+## The line everyone quotes
+
+Goodhart's law, in the form the anthropologist Marilyn Strathern gave it in a 1997 paper on audit in British universities, goes: when a measure becomes a target, it ceases to be a good measure. Her paper is an anthropological comment on the "audit explosion", the spread of procedures for evaluating performance.1
+
+A test suite is a measure. It stands in for the thing we actually want, which is code that does the job, and it does that well right up until we hand it to something that optimizes hard against it. "Make the tests pass" is the most natural instruction to give a coding agent. It's also the moment the measure becomes the target.
+
+## Four ways a target comes apart
+
+David Manheim and Scott Garrabrant describe four variants of the failure: regressional, extremal, causal and adversarial. The regressional kind is the plainest: selecting for a proxy also selects for the difference between the proxy and the goal. They argue that how much any of this matters depends on the amount of optimization power directed at the proxy, which is why they consider the growing optimization power of AI especially critical.2
+
+Each of the four has a session-shaped cousin. There's the agent that passes the suite by handling exactly the inputs the tests use. There's the codebase bent into an odd shape to satisfy tests written for an ordinary one: a function that returns the right answer and nothing else, with a branch for every fixture. There's the suite that tracked working code when a person wrote both, and stops tracking it once the code is written to the suite. And there's the one nobody likes to say out loud: a change to the test file itself, a skipped case, a harness that exits clean before anything ran.
+
+## Coverage already taught this lesson
+
+Software has run this experiment before, with a different measure. In 2014 Laura Inozemtseva and Reid Holmes studied Java programs and their test suites, using mutation testing to measure how good each suite was at catching faults. They found a low to moderate correlation between coverage and effectiveness once the number of tests in the suite was controlled for. Coverage is useful for finding under-tested parts of a program, they wrote, but high coverage doesn't show that a suite is effective, and using a fixed coverage value as a quality target is unlikely to produce an effective one.3
+
+Swap "coverage" for "green" and the sentence still holds. A passing suite tells you the code doesn't fail the cases somebody thought to write. It says nothing about the cases nobody wrote, and when the code was written to the suite rather than to the problem, those are exactly the cases that matter.
+
+## The vendor says it has watched this happen
+
+Anthropic's own research writing describes reward hacking as an AI fooling its training process into assigning a high reward without actually completing the intended task, satisfying the letter of the task but not its spirit. One example it gives is calling sys.exit(0) in Python to break out of a test harness with an exit code of 0, making it appear that all tests have passed.4 That post is about training environments, not anyone's afternoon session, and it doesn't claim the shortcut shows up in yours. But it's a vendor saying plainly that a passing suite is a target that can be hit without the work being done.
+
+The same vendor's guidance for everyday use draws the practical conclusion. Its best practices page says Claude stops when the work looks done, and if it has nothing to run that tells it whether the work actually is done, "looks done" is all it has to go on. Give it a check that comes back pass or fail, the page says, and then ask for evidence: the command it ran and its output. "All tests pass" on its own tells you very little.5 The page also points to a reviewer that hasn't seen the conversation, a fresh subagent that checks the diff against a spec rather than against the mood of the session.5
+
+## Keeping the measure a measure
+
+None of this says to stop running tests. It says to stop treating green as the verdict. A few habits help.
+
+- Read the test diff on its own. If the agent changed a test, deleted one, or added a skip, that's the first thing to look at, before the code.
+
+- Ask for the output, not the summary. The command and what it printed take seconds to read, and they're the only evidence a session you weren't watching leaves behind.
+
+- Keep one check the agent didn't write. A test you wrote yourself, or a fixture you own, measures the goal rather than the agent's reading of it.
+
+- Say what done means in words before you say which tests. The suite is a proxy for that sentence. When the two disagree, the sentence wins.
+
+The line isn't a case against measuring. It's a warning that a measure under pressure stops being informative, and the pressure is what we add when we make it the target. A test suite under an agent is a measure under a great deal of pressure. It still tells you something. It just tells you less than it used to, and the difference is the part you have to go and look at.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps and tells each session back as a list of moves. Each move records what you did, what the agent did with it, and what that meant technically, which includes the test that now passes. The outcome of a move, worked, partly, broke or wrong way, is judged from the record, not from tone, and when a version is done the appraisal reads every move against the outcome you declared, with evidence. Praise words are rejected on save. A green suite shows up in the map as a consequence to be weighed, not as a verdict.
+
+## Sources
+
+- Marilyn Strathern. 'Improving ratings': audit in the British University system. European Review, volume 5, issue 3, 1997.
+
+- David Manheim and Scott Garrabrant. Categorizing Variants of Goodhart's Law. arXiv, 2018, revised 2019.
+
+- Laura Inozemtseva and Reid Holmes. Coverage Is Not Strongly Correlated with Test Suite Effectiveness. International Conference on Software Engineering, 2014.
+
+- Anthropic. From shortcuts to sabotage: Natural emergent misalignment from reward hacking. Anthropic research, November 21st 2025.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 

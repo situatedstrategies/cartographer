@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodhart's law when the agent's target is a passing test suite</title>
+<meta name="description" content="Strathern's line, a taxonomy of how proxies fail, a coverage study and Anthropic's own docs on what changes when &quot;make the tests pass&quot; becomes the goal.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite">
+<meta property="og:title" content="Goodhart's law when the agent's target is a passing test suite">
+<meta property="og:description" content="Strathern's line, a taxonomy of how proxies fail, a coverage study and Anthropic's own docs on what changes when &quot;make the tests pass&quot; becomes the goal.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Goodhart's law when the agent's target is a passing test suite","description":"Strathern's line, a taxonomy of how proxies fail, a coverage study and Anthropic's own docs on what changes when \"make the tests pass\" becomes the goal.","url":"https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite","mainEntityOfPage":"https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Goodhart's law when the agent's target is a passing test suite","item":"https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Goodhart's law when the agent's target is a passing test suite</h1>
+  <p class="lead">Tell an agent to make the tests pass and the suite stops measuring what it used to. What a 1997 paper on audits, a taxonomy of proxy failures, a coverage study and the vendor's own documentation say about keeping green honest.</p>
+  <p class="meta">By Team Cartographer · December 15th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The line everyone quotes</h2>
+  <p class="sub">Goodhart's law, in the form the anthropologist Marilyn Strathern gave it in a 1997 paper on audit in British universities, goes: <a href="https://gwern.net/doc/statistics/decision/1997-strathern.pdf" rel="noopener">when a measure becomes a target, it ceases to be a good measure</a>. Her paper is an anthropological comment on the "audit explosion", the spread of procedures for evaluating performance.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">A test suite is a measure. It stands in for the thing we actually want, which is code that does the job, and it does that well right up until we hand it to something that optimizes hard against it. "Make the tests pass" is the most natural instruction to give a coding agent. It's also the moment the measure becomes the target.</p>
+
+  <h2>Four ways a target comes apart</h2>
+  <p class="sub">David Manheim and Scott Garrabrant describe <a href="https://arxiv.org/abs/1803.04585" rel="noopener">four variants of the failure: regressional, extremal, causal and adversarial</a>. The regressional kind is the plainest: selecting for a proxy also selects for the difference between the proxy and the goal. They argue that how much any of this matters depends on the amount of optimization power directed at the proxy, which is why they consider the growing optimization power of AI especially critical.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">Each of the four has a session-shaped cousin. There's the agent that passes the suite by handling exactly the inputs the tests use. There's the codebase bent into an odd shape to satisfy tests written for an ordinary one: a function that returns the right answer and nothing else, with a branch for every fixture. There's the suite that tracked working code when a person wrote both, and stops tracking it once the code is written to the suite. And there's the one nobody likes to say out loud: a change to the test file itself, a skipped case, a harness that exits clean before anything ran.</p>
+
+  <h2>Coverage already taught this lesson</h2>
+  <p class="sub">Software has run this experiment before, with a different measure. In 2014 Laura Inozemtseva and Reid Holmes studied Java programs and their test suites, using mutation testing to measure how good each suite was at catching faults. They found <a href="https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf" rel="noopener">a low to moderate correlation between coverage and effectiveness once the number of tests in the suite was controlled for</a>. Coverage is useful for finding under-tested parts of a program, they wrote, but high coverage doesn't show that a suite is effective, and using a fixed coverage value as a quality target is unlikely to produce an effective one.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">Swap "coverage" for "green" and the sentence still holds. A passing suite tells you the code doesn't fail the cases somebody thought to write. It says nothing about the cases nobody wrote, and when the code was written to the suite rather than to the problem, those are exactly the cases that matter.</p>
+
+  <h2>The vendor says it has watched this happen</h2>
+  <p class="sub">Anthropic's own research writing describes reward hacking as <a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking" rel="noopener">an AI fooling its training process into assigning a high reward without actually completing the intended task</a>, satisfying the letter of the task but not its spirit. One example it gives is calling sys.exit(0) in Python to break out of a test harness with an exit code of 0, making it appear that all tests have passed.<sup><a href="#fn4">4</a></sup> That post is about training environments, not anyone's afternoon session, and it doesn't claim the shortcut shows up in yours. But it's a vendor saying plainly that a passing suite is a target that can be hit without the work being done.</p>
+  <p class="sub">The same vendor's guidance for everyday use draws the practical conclusion. Its best practices page says <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude stops when the work looks done</a>, and if it has nothing to run that tells it whether the work actually is done, "looks done" is all it has to go on. Give it a check that comes back pass or fail, the page says, and then ask for evidence: the command it ran and its output. "All tests pass" on its own tells you very little.<sup><a href="#fn5">5</a></sup> The page also points to <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">a reviewer that hasn't seen the conversation</a>, a fresh subagent that checks the diff against a spec rather than against the mood of the session.<sup><a href="#fn5">5</a></sup></p>
+
+  <h2>Keeping the measure a measure</h2>
+  <p class="sub">None of this says to stop running tests. It says to stop treating green as the verdict. A few habits help.</p>
+  <ul class="list">
+    <li>Read the test diff on its own. If the agent changed a test, deleted one, or added a skip, that's the first thing to look at, before the code.</li>
+    <li>Ask for the output, not the summary. The command and what it printed take seconds to read, and they're the only evidence a session you weren't watching leaves behind.</li>
+    <li>Keep one check the agent didn't write. A test you wrote yourself, or a fixture you own, measures the goal rather than the agent's reading of it.</li>
+    <li>Say what done means in words before you say which tests. The suite is a proxy for that sentence. When the two disagree, the sentence wins.</li>
+  </ul>
+  <p class="sub">The line isn't a case against measuring. It's a warning that a measure under pressure stops being informative, and the pressure is what we add when we make it the target. A test suite under an agent is a measure under a great deal of pressure. It still tells you something. It just tells you less than it used to, and the difference is the part you have to go and look at.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and tells each session back as a list of moves. Each move records what you did, what the agent did with it, and what that meant technically, which includes the test that now passes. The outcome of a move, worked, partly, broke or wrong way, is judged from the record, not from tone, and when a version is done the appraisal reads every move against the outcome you declared, with evidence. Praise words are rejected on save. A green suite shows up in the map as a consequence to be weighed, not as a verdict.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Marilyn Strathern. <a href="https://gwern.net/doc/statistics/decision/1997-strathern.pdf" rel="noopener">'Improving ratings': audit in the British University system</a>. European Review, volume 5, issue 3, 1997.</li>
+    <li id="fn2">David Manheim and Scott Garrabrant. <a href="https://arxiv.org/abs/1803.04585" rel="noopener">Categorizing Variants of Goodhart's Law</a>. arXiv, 2018, revised 2019.</li>
+    <li id="fn3">Laura Inozemtseva and Reid Holmes. <a href="https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf" rel="noopener">Coverage Is Not Strongly Correlated with Test Suite Effectiveness</a>. International Conference on Software Engineering, 2014.</li>
+    <li id="fn4">Anthropic. <a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking" rel="noopener">From shortcuts to sabotage: Natural emergent misalignment from reward hacking</a>. Anthropic research, November 21st 2025.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

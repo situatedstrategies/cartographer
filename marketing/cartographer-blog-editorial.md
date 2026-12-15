@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- Goodhart's law when the agent's target is a passing test suite
 - Chesterton's fence when an agent removes code nobody remembers writing
 - Yak shaving inside an agent session: when the side quest is the session
 
