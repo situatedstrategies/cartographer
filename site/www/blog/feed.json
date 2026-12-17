@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code",
+      "url": "https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code",
+      "title": "Chesterton's fence when an agent removes code nobody remembers writing",
+      "summary": "Chesterton's gate across the road, a Microsoft study of developers' hardest problem, a dead code study and vendor docs on reasons the repo never recorded.",
+      "date_published": "2026-12-17T12:00:00Z",
+      "date_modified": "2026-12-17T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite",
       "url": "https://codecartographer.dev/blog/goodharts-law-when-the-target-is-a-passing-test-suite",
       "title": "Goodhart's law when the agent's target is a passing test suite",

@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- Chesterton's fence when an agent removes code nobody remembers writing
 - Yak shaving inside an agent session: when the side quest is the session
 
 ## Citations: real, accurate, live sources, footnoted, always

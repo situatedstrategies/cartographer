@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-15.
+> Generated 2026-12-17.
 
 
 ---
@@ -908,6 +908,72 @@ Cartographer reads the session history your coding agent already keeps and tells
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Chesterton's fence when an agent removes code nobody remembers writing
+URL: https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code
+Description: Chesterton's gate across the road, a Microsoft study of developers' hardest problem, a dead code study and vendor docs on reasons the repo never recorded.
+
+## The gate across the road
+
+In a 1929 book called The Thing, G.K. Chesterton describes a fence or gate across a road. The modern reformer walks up to it and says, "I don't see the use of this; let us clear it away." The more intelligent reformer answers: "If you don't see the use of it, I certainly won't let you clear it away. Go away and think."1 The Society of G.K. Chesterton, which hosts the passage, also notes the tidier version most of us learned. Bartlett's Familiar Quotations records that the line "Don't ever take a fence down until you know the reason why it was put up" was ascribed to Chesterton by John F. Kennedy in a 1945 notebook.1
+
+The short version loses the part that matters. Chesterton's fence isn't a rule against removing things. It's a rule about the order of operations: find out first, then decide. The second reformer doesn't defend the gate. He sends the first one away to think, and says that once he can come back and say he does see the use of it, he may be allowed to destroy it.
+
+## Fences in a codebase
+
+We all know what the gate looks like in code. A retry loop around a call that never seems to fail. A short sleep before a request. A function nothing calls. When we ask an agent to tidy a module, these are what it finds, and "I don't see the use of this" is close to a literal description of its position. The use was never written anywhere it could read.
+
+In 2005 Microsoft Research surveyed and interviewed developers across the company about their work habits. From the set of potential problems they were offered, the one that the largest share of developers agreed they had was understanding the rationale behind a piece of code, at 66 percent.2 The paper the same team published the next year put the finding plainly: many problems arose because developers were forced to invest great effort recovering implicit knowledge by exploring code and interrupting teammates, and that knowledge was only saved in their memory. Contrary to the expectation that documentation makes design rationale easy to understand, they found the design documents inadequate.3
+
+So the reason for the fence lives in someone's head, and teammates get interrupted to recover it. Now make the builder an agent. The head that held the reason was a context window, and that session ended two weeks ago. Unless somebody wrote the reason down at the time, it was never stored anywhere a person could reach.
+
+## Some fences really are useless
+
+It's worth being fair to the first reformer. A lot of what an agent flags really is dead. A study published in IEEE Transactions on Software Engineering set out to learn when and why developers introduce dead code, how they perceive and cope with it, and whether it's harmful, using interviews with software professionals and four experiments. The authors concluded that developers should avoid dead code, and that their results motivate work on detecting and removing it.4
+
+The parable doesn't disagree. Nothing in it says keep the gate. The unused function should go. The parable only asks that the removal be a decision rather than a reflex, which is the step that gets skipped when a cleanup diff arrives with forty deletions and a cheerful summary.
+
+## What "go away and think" looks like in a session
+
+The second reformer's instruction translates directly into habits for working with an agent.
+
+- Ask for the evidence, not the verdict. "Nothing calls this" is a claim. What did it search, and where?
+
+- Read the history of the lines before approving the removal. A commit message, a linked issue or a comment on the line is the sign on the gate.
+
+- If the reason can't be found, remove the thing knowingly and say so. A commit message that reads "removed the retry; couldn't find why it was added; if the upload flakes, start here" is a fence with a sign on it, even after the fence is gone.
+
+- When you do know the reason, put it where the agent will read it next time.
+
+## What the vendor's own documentation says
+
+Anthropic's best practices page for Claude Code says that Claude starts every task by reading the code, and that what it can't find is the information that was never in the repo, such as a decision your team made in a meeting. Its advice on what belongs in the CLAUDE.md file includes "places where the code is misleading: an old pattern that's everywhere but that new code must not copy, or a directory that looks unused but isn't", and "decisions that aren't in the repo".5 The example file on that page carries a line that is a Chesterton's fence in one sentence: "src/legacy/ is still live but don't copy its patterns into new code."5
+
+The same documentation describes what its checkup command keeps when it proposes trims to that file: it cuts what Claude can derive from the codebase, such as directory layouts and architecture overviews, and keeps pitfalls, rationale, and conventions that differ from tool defaults.6 Rationale is named as the thing worth keeping, and the reason a fence stands is exactly what the code can't tell you.
+
+## Where Cartographer fits
+
+The moment a fence went up is usually in the session history your coding agent already keeps: the prompt that asked for it, what the agent did, the error that prompted the retry. Cartographer reads that history and tells each session back as a list of moves, each with what you did, what the agent did with it, what that meant technically, including the assumption that got baked in, how it turned out and how you responded. Marks call out decisions, dead ends, fixes and pivots. When an agent offers to remove something nobody remembers writing, the map of the session that wrote it is the nearest thing to the sign on the gate.
+
+## Sources
+
+- Society of G.K. Chesterton. Taking a Fence Down. Quoting G.K. Chesterton, The Thing, 1929.
+
+- Gina Venolia, Robert DeLine and Thomas LaToza. Software Development at Microsoft Observed. Microsoft Research technical report MSR-TR-2005-140, October 2005.
+
+- Thomas D. LaToza, Gina Venolia and Robert DeLine. Maintaining mental models: a study of developer work habits. International Conference on Software Engineering, 2006.
+
+- Simone Romano, Christopher Vendome, Giuseppe Scanniello and Denys Poshyvanyk. A Multi-Study Investigation into Dead Code. IEEE Transactions on Software Engineering, volume 46, issue 1, 2020.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+- Anthropic. How Claude remembers your project. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chesterton's fence when an agent removes code nobody remembers writing</title>
+<meta name="description" content="Chesterton's gate across the road, a Microsoft study of developers' hardest problem, a dead code study and vendor docs on reasons the repo never recorded.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code">
+<meta property="og:title" content="Chesterton's fence when an agent removes code nobody remembers writing">
+<meta property="og:description" content="Chesterton's gate across the road, a Microsoft study of developers' hardest problem, a dead code study and vendor docs on reasons the repo never recorded.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chesterton's fence when an agent removes code nobody remembers writing","description":"Chesterton's gate across the road, a Microsoft study of developers' hardest problem, a dead code study and vendor docs on reasons the repo never recorded.","url":"https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code","mainEntityOfPage":"https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Chesterton's fence when an agent removes code nobody remembers writing","item":"https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Chesterton's fence when an agent removes code nobody remembers writing</h1>
+  <p class="lead">An agent on a cleanup pass finds a retry loop nobody can explain and offers to delete it. A 1929 parable about a gate, a study of what developers struggle with most, and the vendor's own documentation all point the same way: go and find out first.</p>
+  <p class="meta">By Team Cartographer · December 17th 2026 · 5 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The gate across the road</h2>
+  <p class="sub">In a 1929 book called The Thing, G.K. Chesterton describes a fence or gate across a road. The modern reformer walks up to it and says, <a href="https://www.chesterton.org/taking-a-fence-down/" rel="noopener">"I don't see the use of this; let us clear it away."</a> The more intelligent reformer answers: "If you don't see the use of it, I certainly won't let you clear it away. Go away and think."<sup><a href="#fn1">1</a></sup> The Society of G.K. Chesterton, which hosts the passage, also notes the tidier version most of us learned. Bartlett's Familiar Quotations records that the line "Don't ever take a fence down until you know the reason why it was put up" was ascribed to Chesterton by John F. Kennedy in a 1945 notebook.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The short version loses the part that matters. Chesterton's fence isn't a rule against removing things. It's a rule about the order of operations: find out first, then decide. The second reformer doesn't defend the gate. He sends the first one away to think, and says that once he can come back and say he does see the use of it, he may be allowed to destroy it.</p>
+
+  <h2>Fences in a codebase</h2>
+  <p class="sub">We all know what the gate looks like in code. A retry loop around a call that never seems to fail. A short sleep before a request. A function nothing calls. When we ask an agent to tidy a module, these are what it finds, and "I don't see the use of this" is close to a literal description of its position. The use was never written anywhere it could read.</p>
+  <p class="sub">In 2005 Microsoft Research surveyed and interviewed developers across the company about their work habits. From the set of potential problems they were offered, the one that the largest share of developers agreed they had was <a href="https://www.microsoft.com/en-us/research/publication/software-development-at-microsoft-observed/" rel="noopener">understanding the rationale behind a piece of code</a>, at 66 percent.<sup><a href="#fn2">2</a></sup> The paper the same team published the next year put the finding plainly: many problems arose because developers were forced to invest great effort <a href="https://www.microsoft.com/en-us/research/publication/maintaining-mental-models-a-study-of-developer-work-habits/" rel="noopener">recovering implicit knowledge by exploring code and interrupting teammates</a>, and that knowledge was only saved in their memory. Contrary to the expectation that documentation makes design rationale easy to understand, they found the design documents inadequate.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">So the reason for the fence lives in someone's head, and teammates get interrupted to recover it. Now make the builder an agent. The head that held the reason was a context window, and that session ended two weeks ago. Unless somebody wrote the reason down at the time, it was never stored anywhere a person could reach.</p>
+
+  <h2>Some fences really are useless</h2>
+  <p class="sub">It's worth being fair to the first reformer. A lot of what an agent flags really is dead. A study published in IEEE Transactions on Software Engineering set out to learn <a href="https://ieeexplore.ieee.org/document/8370748/" rel="noopener">when and why developers introduce dead code, how they perceive and cope with it, and whether it's harmful</a>, using interviews with software professionals and four experiments. The authors concluded that developers should avoid dead code, and that their results motivate work on detecting and removing it.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">The parable doesn't disagree. Nothing in it says keep the gate. The unused function should go. The parable only asks that the removal be a decision rather than a reflex, which is the step that gets skipped when a cleanup diff arrives with forty deletions and a cheerful summary.</p>
+
+  <h2>What "go away and think" looks like in a session</h2>
+  <p class="sub">The second reformer's instruction translates directly into habits for working with an agent.</p>
+  <ul class="list">
+    <li>Ask for the evidence, not the verdict. "Nothing calls this" is a claim. What did it search, and where?</li>
+    <li>Read the history of the lines before approving the removal. A commit message, a linked issue or a comment on the line is the sign on the gate.</li>
+    <li>If the reason can't be found, remove the thing knowingly and say so. A commit message that reads "removed the retry; couldn't find why it was added; if the upload flakes, start here" is a fence with a sign on it, even after the fence is gone.</li>
+    <li>When you do know the reason, put it where the agent will read it next time.</li>
+  </ul>
+
+  <h2>What the vendor's own documentation says</h2>
+  <p class="sub">Anthropic's best practices page for Claude Code says that Claude starts every task by reading the code, and that what it can't find is the information that was never in the repo, such as <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">a decision your team made in a meeting</a>. Its advice on what belongs in the CLAUDE.md file includes "places where the code is misleading: an old pattern that's everywhere but that new code must not copy, or a directory that looks unused but isn't", and "decisions that aren't in the repo".<sup><a href="#fn5">5</a></sup> The example file on that page carries a line that is a Chesterton's fence in one sentence: "src/legacy/ is still live but don't copy its patterns into new code."<sup><a href="#fn5">5</a></sup></p>
+  <p class="sub">The same documentation describes what its checkup command keeps when it proposes trims to that file: it cuts what Claude can derive from the codebase, such as directory layouts and architecture overviews, and <a href="https://code.claude.com/docs/en/memory" rel="noopener">keeps pitfalls, rationale, and conventions that differ from tool defaults</a>.<sup><a href="#fn6">6</a></sup> Rationale is named as the thing worth keeping, and the reason a fence stands is exactly what the code can't tell you.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">The moment a fence went up is usually in the session history your coding agent already keeps: the prompt that asked for it, what the agent did, the error that prompted the retry. Cartographer reads that history and tells each session back as a list of moves, each with what you did, what the agent did with it, what that meant technically, including the assumption that got baked in, how it turned out and how you responded. Marks call out decisions, dead ends, fixes and pivots. When an agent offers to remove something nobody remembers writing, the map of the session that wrote it is the nearest thing to the sign on the gate.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Society of G.K. Chesterton. <a href="https://www.chesterton.org/taking-a-fence-down/" rel="noopener">Taking a Fence Down</a>. Quoting G.K. Chesterton, The Thing, 1929.</li>
+    <li id="fn2">Gina Venolia, Robert DeLine and Thomas LaToza. <a href="https://www.microsoft.com/en-us/research/publication/software-development-at-microsoft-observed/" rel="noopener">Software Development at Microsoft Observed</a>. Microsoft Research technical report MSR-TR-2005-140, October 2005.</li>
+    <li id="fn3">Thomas D. LaToza, Gina Venolia and Robert DeLine. <a href="https://www.microsoft.com/en-us/research/publication/maintaining-mental-models-a-study-of-developer-work-habits/" rel="noopener">Maintaining mental models: a study of developer work habits</a>. International Conference on Software Engineering, 2006.</li>
+    <li id="fn4">Simone Romano, Christopher Vendome, Giuseppe Scanniello and Denys Poshyvanyk. <a href="https://ieeexplore.ieee.org/document/8370748/" rel="noopener">A Multi-Study Investigation into Dead Code</a>. IEEE Transactions on Software Engineering, volume 46, issue 1, 2020.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+    <li id="fn6">Anthropic. <a href="https://code.claude.com/docs/en/memory" rel="noopener">How Claude remembers your project</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
