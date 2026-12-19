@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-17.
+> Generated 2026-12-19.
 
 
 ---
@@ -974,6 +974,68 @@ The moment a fence went up is usually in the session history your coding agent a
 - Anthropic. How Claude remembers your project. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Yak shaving in an agent session: when the side quest is the session
+URL: https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session
+Description: A 2000 MIT list post named yak shaving. What that, two task-switching studies and Anthropic's docs say when an agent's detour quietly becomes the session.
+
+## The errand that has an errand
+
+We've all sat through the session. We ask the agent to add one field to a form. The form library needs a bump to accept the new field type. The bump wants a newer runtime. The runtime breaks the test runner, so now the agent is editing the build config. Each step follows from the one before. None of them is the thing we asked for, and the form still has the fields it had this morning.
+
+The name for that chain is older than coding agents. On February 11th 2000, Jeremy H. Brown posted to a mailing list at the MIT Artificial Intelligence Lab to introduce "yak shaving", crediting Carlin Vieri with inventing the term and noting that it hadn't caught on within the lab. His definition ran through a chain of errands that drifts further and further from the original task.1 It caught on eventually, and now we have machines that will shave the yak for us without ever asking whether we still want the form field.
+
+## Why an agent makes the yak harder to see
+
+When we shave a yak ourselves, it hurts. Each detour costs effort, and the effort is a signal. An agent does the detour fast and without complaint, so the signal is gone. What's left is a transcript in which every step is locally reasonable and the original ask has scrolled off the screen.
+
+Task switching was already hard before the agent arrived. In a week-long diary study of eleven information workers, researchers at Microsoft found that the largest category of task switches, 40 percent, were self initiated. Tasks that required returning to after an interruption were rated significantly more difficult to switch to than others, and those returned-to tasks were over twice as long on average, 120 minutes against 45.2 The original task in a yak-shaving session is exactly a returned-to task: the longest thing on the desk, interrupted by its own prerequisites.
+
+A later study of developers adds the uncomfortable part. Researchers surveyed 379 professional software developers and observed eleven more, and found in both studies that developers perceive their days as productive when they complete many or big tasks without significant interruptions or context switches. Yet the observational data showed the participants performed significant task and activity switching while still feeling productive.3 Productive while switching is the exact feeling of watching an agent shave a yak. The sense of progress is real, even when the one line we came for isn't there.
+
+## Sometimes the side quest is the session
+
+It's worth being fair to the yak. Sometimes the detour is the real work. If the test runner won't start, nobody can verify the form field or anything else, and fixing the runner may be the most valuable thing that happens today. The problem with yak shaving was never the detour. It's that nobody decided to take it. The chain grew one reasonable step at a time, and nobody said out loud that the goal had changed.
+
+So the question we try to ask, at the moment the agent proposes the second nested step, is a blunt one: is this now the session? If yes, we say so and make it the session: new name, new scope, a prompt that states the detour as the goal, and a note about where the form field went. If no, we stop, park the detour somewhere we'll find it, and take the shortest path back. Either answer is fine. Not answering is the yak.
+
+## What the vendor's own documentation says
+
+Anthropic's best practices page for Claude Code puts the first half of this in one sentence: "Watch the first minute, press Esc the moment Claude drifts, and after two failed corrections run /clear and write a better prompt instead of a third." It describes Esc as stopping Claude mid-action while keeping everything up to that point, so you can redirect without losing work.4
+
+The same page explains why a session carrying a few yaks also costs more: every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth. It advises /clear between unrelated tasks, and notes that naming the session you're leaving, as in "/clear oauth-migration", lets you come back to it later.4 When the detour becomes the session, the original gets a name and a way back instead of a slow burial under the detour's history.
+
+## Habits we've landed on
+
+- Name the yak the moment you see it. "This is a prerequisite, not the task" is enough, typed where it will be read back later.
+
+- Count the depth. One prerequisite is normal work. Two is worth a pause. Three nested steps is a session of its own.
+
+- Decide, out loud, whether the detour is now the goal. Promote it if so: new session, the detour stated as the task, the original parked by name. Stop it if not.
+
+- Park, don't abandon. A one-line note on why the detour was tempting, in the commit message or an issue, is cheap. Rediscovering the same yak next month is not.
+
+- Read the chain afterwards. The session usually turned at one prompt, and it's usually the one where nobody asked whether to turn.
+
+## Where Cartographer fits
+
+The chain is in the session history your coding agent already keeps: the prompt that asked for the field, the error that led to the bump, the bump that led to the runtime. Cartographer reads that history and tells each session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. Moves are grouped into chapters, and marks call out decisions, dead ends, fixes and pivots. A yak-shaving session reads differently on the map than it felt: a short opening chapter about a form field, then several chapters about something else, with a pivot mark where the turn happened.
+
+## Sources
+
+- Jeremy H. Brown. Message to the MIT Artificial Intelligence Lab GSB mailing list introducing "yak shaving". MIT CSAIL GSB archive, February 11th 2000.
+
+- Mary Czerwinski, Eric Horvitz and Susan Wilhite. A Diary Study of Task Switching and Interruptions. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2004). Microsoft Research.
+
+- André N. Meyer, Thomas Fritz, Gail C. Murphy and Thomas Zimmermann. Software Developers' Perceptions of Productivity. Proceedings of the 22nd ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE 2014). Microsoft Research.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 

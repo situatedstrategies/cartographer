@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session",
+      "url": "https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session",
+      "title": "Yak shaving in an agent session: when the side quest is the session",
+      "summary": "A 2000 MIT list post named yak shaving. What that, two task-switching studies and Anthropic's docs say when an agent's detour quietly becomes the session.",
+      "date_published": "2026-12-19T12:00:00Z",
+      "date_modified": "2026-12-19T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code",
       "url": "https://codecartographer.dev/blog/chestertons-fence-when-an-agent-removes-code",
       "title": "Chesterton's fence when an agent removes code nobody remembers writing",

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yak shaving in an agent session: when the side quest is the session</title>
+<meta name="description" content="A 2000 MIT list post named yak shaving. What that, two task-switching studies and Anthropic's docs say when an agent's detour quietly becomes the session.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session">
+<meta property="og:title" content="Yak shaving in an agent session: when the side quest is the session">
+<meta property="og:description" content="A 2000 MIT list post named yak shaving. What that, two task-switching studies and Anthropic's docs say when an agent's detour quietly becomes the session.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Yak shaving in an agent session: when the side quest is the session","description":"A 2000 MIT list post named yak shaving. What that, two task-switching studies and Anthropic's docs say when an agent's detour quietly becomes the session.","url":"https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session","mainEntityOfPage":"https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Yak shaving in an agent session: when the side quest is the session","item":"https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Yak shaving in an agent session: when the side quest is the session</h1>
+  <p class="lead">We asked for one form field. Forty minutes later the agent is upgrading the build tool. A mailing list post from 2000 named this chain, two studies explain why it feels like progress, and the vendor's docs say when to stop it. Sometimes the detour really is the work.</p>
+  <p class="meta">By Team Cartographer · December 19th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The errand that has an errand</h2>
+  <p class="sub">We've all sat through the session. We ask the agent to add one field to a form. The form library needs a bump to accept the new field type. The bump wants a newer runtime. The runtime breaks the test runner, so now the agent is editing the build config. Each step follows from the one before. None of them is the thing we asked for, and the form still has the fields it had this morning.</p>
+  <p class="sub">The name for that chain is older than coding agents. On February 11th 2000, Jeremy H. Brown posted to a mailing list at the MIT Artificial Intelligence Lab to introduce "yak shaving", <a href="https://projects.csail.mit.edu/gsb/old-archive/gsb-archive/gsb2000-02-11" rel="noopener">crediting Carlin Vieri with inventing the term</a> and noting that it hadn't caught on within the lab. His definition ran through a chain of errands that drifts further and further from the original task.<sup><a href="#fn1">1</a></sup> It caught on eventually, and now we have machines that will shave the yak for us without ever asking whether we still want the form field.</p>
+
+  <h2>Why an agent makes the yak harder to see</h2>
+  <p class="sub">When we shave a yak ourselves, it hurts. Each detour costs effort, and the effort is a signal. An agent does the detour fast and without complaint, so the signal is gone. What's left is a transcript in which every step is locally reasonable and the original ask has scrolled off the screen.</p>
+  <p class="sub">Task switching was already hard before the agent arrived. In a week-long diary study of eleven information workers, researchers at Microsoft found that <a href="https://www.microsoft.com/en-us/research/publication/a-diary-study-of-task-switching-and-interruptions/" rel="noopener">the largest category of task switches, 40 percent, were self initiated</a>. Tasks that required returning to after an interruption were rated significantly more difficult to switch to than others, and those returned-to tasks were over twice as long on average, 120 minutes against 45.<sup><a href="#fn2">2</a></sup> The original task in a yak-shaving session is exactly a returned-to task: the longest thing on the desk, interrupted by its own prerequisites.</p>
+  <p class="sub">A later study of developers adds the uncomfortable part. Researchers surveyed 379 professional software developers and observed eleven more, and found in both studies that <a href="https://www.microsoft.com/en-us/research/publication/software-developers-perceptions-of-productivity/" rel="noopener">developers perceive their days as productive when they complete many or big tasks without significant interruptions or context switches</a>. Yet the observational data showed the participants performed significant task and activity switching while still feeling productive.<sup><a href="#fn3">3</a></sup> Productive while switching is the exact feeling of watching an agent shave a yak. The sense of progress is real, even when the one line we came for isn't there.</p>
+
+  <h2>Sometimes the side quest is the session</h2>
+  <p class="sub">It's worth being fair to the yak. Sometimes the detour is the real work. If the test runner won't start, nobody can verify the form field or anything else, and fixing the runner may be the most valuable thing that happens today. The problem with yak shaving was never the detour. It's that nobody decided to take it. The chain grew one reasonable step at a time, and nobody said out loud that the goal had changed.</p>
+  <p class="sub">So the question we try to ask, at the moment the agent proposes the second nested step, is a blunt one: is this now the session? If yes, we say so and make it the session: new name, new scope, a prompt that states the detour as the goal, and a note about where the form field went. If no, we stop, park the detour somewhere we'll find it, and take the shortest path back. Either answer is fine. Not answering is the yak.</p>
+
+  <h2>What the vendor's own documentation says</h2>
+  <p class="sub">Anthropic's best practices page for Claude Code puts the first half of this in one sentence: <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">"Watch the first minute, press Esc the moment Claude drifts, and after two failed corrections run /clear and write a better prompt instead of a third."</a> It describes Esc as stopping Claude mid-action while keeping everything up to that point, so you can redirect without losing work.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">The same page explains why a session carrying a few yaks also costs more: every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth. It advises /clear between unrelated tasks, and notes that <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">naming the session you're leaving, as in "/clear oauth-migration", lets you come back to it later</a>.<sup><a href="#fn4">4</a></sup> When the detour becomes the session, the original gets a name and a way back instead of a slow burial under the detour's history.</p>
+
+  <h2>Habits we've landed on</h2>
+  <ul class="list">
+    <li>Name the yak the moment you see it. "This is a prerequisite, not the task" is enough, typed where it will be read back later.</li>
+    <li>Count the depth. One prerequisite is normal work. Two is worth a pause. Three nested steps is a session of its own.</li>
+    <li>Decide, out loud, whether the detour is now the goal. Promote it if so: new session, the detour stated as the task, the original parked by name. Stop it if not.</li>
+    <li>Park, don't abandon. A one-line note on why the detour was tempting, in the commit message or an issue, is cheap. Rediscovering the same yak next month is not.</li>
+    <li>Read the chain afterwards. The session usually turned at one prompt, and it's usually the one where nobody asked whether to turn.</li>
+  </ul>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">The chain is in the session history your coding agent already keeps: the prompt that asked for the field, the error that led to the bump, the bump that led to the runtime. Cartographer reads that history and tells each session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. Moves are grouped into chapters, and marks call out decisions, dead ends, fixes and pivots. A yak-shaving session reads differently on the map than it felt: a short opening chapter about a form field, then several chapters about something else, with a pivot mark where the turn happened.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Jeremy H. Brown. <a href="https://projects.csail.mit.edu/gsb/old-archive/gsb-archive/gsb2000-02-11" rel="noopener">Message to the MIT Artificial Intelligence Lab GSB mailing list introducing "yak shaving"</a>. MIT CSAIL GSB archive, February 11th 2000.</li>
+    <li id="fn2">Mary Czerwinski, Eric Horvitz and Susan Wilhite. <a href="https://www.microsoft.com/en-us/research/publication/a-diary-study-of-task-switching-and-interruptions/" rel="noopener">A Diary Study of Task Switching and Interruptions</a>. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2004). Microsoft Research.</li>
+    <li id="fn3">André N. Meyer, Thomas Fritz, Gail C. Murphy and Thomas Zimmermann. <a href="https://www.microsoft.com/en-us/research/publication/software-developers-perceptions-of-productivity/" rel="noopener">Software Developers' Perceptions of Productivity</a>. Proceedings of the 22nd ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE 2014). Microsoft Research.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
