@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given",
+      "url": "https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given",
+      "title": "Parkinson's law and the agent that fills the context it's given",
+      "summary": "Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.",
+      "date_published": "2026-12-21T12:00:00Z",
+      "date_modified": "2026-12-21T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session",
       "url": "https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session",
       "title": "Yak shaving in an agent session: when the side quest is the session",

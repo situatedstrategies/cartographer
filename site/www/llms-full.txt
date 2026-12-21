@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-19.
+> Generated 2026-12-21.
 
 
 ---
@@ -972,6 +972,66 @@ The moment a fence went up is usually in the session history your coding agent a
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 - Anthropic. How Claude remembers your project. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Parkinson's law and the agent that fills the context it's given
+URL: https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given
+Description: Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.
+
+## A commonplace observation
+
+On November 19th 1955 The Economist printed an essay by C. Northcote Parkinson that opened with what he called "a commonplace observation that work expands so as to fill the time available for its completion". His example was an elderly lady of leisure who could spend a whole day writing and sending one postcard to her niece. The rest of the essay was satire about officials, and the way the number of staff grows regardless of the amount of work to be done.1 The first sentence is the part that stuck.
+
+An agent doesn't get an afternoon. It gets a context window: a budget of tokens that holds the instructions, the files it read, the tool output and its own replies. Parkinson's question with the unit swapped is this: give an agent more room and more goes into the room, but does more work get done?
+
+## The limit changes what the task looks like
+
+The most useful recent test of Parkinson's law isn't about effort at all. In 2020 Indranil Goswami and Oleg Urminsky published a set of studies in Judgment and Decision Making on what a time limit does to judgment. They found that externally set time limits distort predictions of how long other people will take, because a longer limit makes the task look bigger. Perceived scope carried the effect: a longer limit raised the perceived size of the task even when it had no effect on the actual rate of work, and the bias held among experienced decision makers working in a familiar setting.2
+
+That is a quieter claim than the slogan, and a more useful one. The limit isn't only a container the work expands into. It's a signal, read as a statement about scope. Hand someone a generous allowance and they conclude the job must be large.
+
+Nobody has measured whether a coding agent reads room that way, and this post won't pretend otherwise. The person prompting it does, though. A huge window with no stated scope invites a huge prompt, a request to "look through the whole codebase first", and detours that would feel wrong under a tight budget. The room shapes the ask before the agent reads a line.
+
+## What a full room costs
+
+Here the analogy with a person's afternoon breaks. A filled window doesn't just take longer. It works less well. In a 2024 paper in Transactions of the Association for Computational Linguistics, Nelson Liu and colleagues tested language models on multi-document question answering and key-value retrieval, moving the relevant information around inside the input. They found a U-shaped curve: performance was often highest when the relevant information sat at the beginning or end of the input, and degraded significantly when the model had to reach into the middle. Performance also fell substantially as the input grew longer, even for models explicitly built for long contexts.3
+
+Anthropic's engineering team puts it plainly. Their guide to context engineering states that context "must be treated as a finite resource with diminishing marginal returns", describes an "attention budget" the model draws on as it parses large volumes of text, and names "context rot": as the window fills, the model's ability to accurately recall information from that context decreases. The stated goal is "finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome".4 That is close to the opposite of letting the work expand to fill the space.
+
+## What fills it without asking
+
+Parkinson's lady filled her day with the postcard. An agent's window fills with things nobody chose. Anthropic's documentation for Claude Code walks through a session's context and notes that it "holds everything Claude knows about your session: your instructions, the files it reads, its own responses, and content that never appears in your terminal". Instruction files, tool names and skill descriptions are in before the first prompt. Each file read adds more, each test run adds its output, and an old conversation "crowds out the files you need next and costs tokens on every message".5
+
+The same vendor's best practices page adds the bill. Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth. Its advice is to clear between unrelated tasks and to compact with a focus, and it says subagents are still good for keeping noisy output out of your way. Running out of context, it says, is rarely the problem anymore, but a focused context still gets better answers and costs less.6
+
+## So does more room mean more work?
+
+More room means more goes in. Nothing above shows that an agent does more of the work you asked for when it has more space. The research shows two other things. People read a bigger allowance as a bigger task, and ask for more. And a fuller window recalls what's in it less reliably, so the extra room is paid for twice: once in tokens on every turn, and once in attention that no longer lands on the line that mattered.
+
+That suggests a practical reading of Parkinson for anyone prompting an agent. Set the scope in words, not in room. Say what done looks like before the first file is opened, so the budget never stands in for the brief. Treat everything that enters the window as something that will be reread on every turn, and ask whether it earns that. Clear when the task changes. And when a session has run long, read the transcript and ask which parts of the window were filled by the task and which by the fact that there was room.
+
+## Where Cartographer fits
+
+The filling is recorded in the session history your coding agent already keeps: the prompt that set no scope, the file reads that followed, the test output, the correction that came an hour later. Cartographer reads that history and tells the session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. Moves are grouped into chapters, with marks for decisions, dead ends, fixes and pivots. A session that expanded to fill its window reads on the map as a long chapter of reading before the first move that changed anything, which is worth seeing before the next session gets the same room.
+
+## Sources
+
+- C. Northcote Parkinson. Parkinson's Law. The Economist, November 19th 1955.
+
+- Indranil Goswami and Oleg Urminsky. More time, more work: How time limits bias estimates of task scope and project duration. Judgment and Decision Making, volume 15, number 6, pages 994 to 1008, November 2020.
+
+- Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni and Percy Liang. Lost in the Middle: How Language Models Use Long Contexts. Transactions of the Association for Computational Linguistics, volume 12, pages 157 to 173, 2024.
+
+- Anthropic Applied AI team. Effective context engineering for AI agents. Anthropic engineering blog, September 29th 2025.
+
+- Anthropic. Explore the context window. Claude Code documentation.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
 

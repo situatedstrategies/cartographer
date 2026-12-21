@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parkinson's law and the agent that fills the context it's given</title>
+<meta name="description" content="Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given">
+<meta property="og:title" content="Parkinson's law and the agent that fills the context it's given">
+<meta property="og:description" content="Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Parkinson's law and the agent that fills the context it's given","description":"Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.","url":"https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given","mainEntityOfPage":"https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Parkinson's law and the agent that fills the context it's given","item":"https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Parkinson's law and the agent that fills the context it's given</h1>
+  <p class="lead">Parkinson's law says work expands to fill the time available. A coding agent is handed a different kind of room: a context window. More room does mean more goes in. Whether it means more of the work you asked for is a separate question. A study of time limits, a paper on long inputs and the vendor's own documentation each answer a piece of it.</p>
+  <p class="meta">By Team Cartographer · December 21st 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>A commonplace observation</h2>
+  <p class="sub">On November 19th 1955 The Economist printed an essay by C. Northcote Parkinson that opened with what he called <a href="https://www.economist.com/news/1955/11/19/parkinsons-law" rel="noopener">"a commonplace observation that work expands so as to fill the time available for its completion"</a>. His example was an elderly lady of leisure who could spend a whole day writing and sending one postcard to her niece. The rest of the essay was satire about officials, and the way the number of staff grows regardless of the amount of work to be done.<sup><a href="#fn1">1</a></sup> The first sentence is the part that stuck.</p>
+  <p class="sub">An agent doesn't get an afternoon. It gets a context window: a budget of tokens that holds the instructions, the files it read, the tool output and its own replies. Parkinson's question with the unit swapped is this: give an agent more room and more goes into the room, but does more work get done?</p>
+
+  <h2>The limit changes what the task looks like</h2>
+  <p class="sub">The most useful recent test of Parkinson's law isn't about effort at all. In 2020 Indranil Goswami and Oleg Urminsky published a set of studies in Judgment and Decision Making on what a time limit does to judgment. They found that <a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/more-time-more-work-how-time-limits-bias-estimates-of-task-scope-and-project-duration/B5F9CFDA2F69E632D6B6D8ACEB2D90EB" rel="noopener">externally set time limits distort predictions of how long other people will take</a>, because a longer limit makes the task look bigger. Perceived scope carried the effect: a longer limit raised the perceived size of the task even when it had no effect on the actual rate of work, and the bias held among experienced decision makers working in a familiar setting.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">That is a quieter claim than the slogan, and a more useful one. The limit isn't only a container the work expands into. It's a signal, read as a statement about scope. Hand someone a generous allowance and they conclude the job must be large.</p>
+  <p class="sub">Nobody has measured whether a coding agent reads room that way, and this post won't pretend otherwise. The person prompting it does, though. A huge window with no stated scope invites a huge prompt, a request to "look through the whole codebase first", and detours that would feel wrong under a tight budget. The room shapes the ask before the agent reads a line.</p>
+
+  <h2>What a full room costs</h2>
+  <p class="sub">Here the analogy with a person's afternoon breaks. A filled window doesn't just take longer. It works less well. In a 2024 paper in Transactions of the Association for Computational Linguistics, Nelson Liu and colleagues tested language models on multi-document question answering and key-value retrieval, moving the relevant information around inside the input. They found a U-shaped curve: <a href="https://aclanthology.org/2024.tacl-1.9/" rel="noopener">performance was often highest when the relevant information sat at the beginning or end of the input, and degraded significantly when the model had to reach into the middle</a>. Performance also fell substantially as the input grew longer, even for models explicitly built for long contexts.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">Anthropic's engineering team puts it plainly. Their guide to context engineering states that <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">context "must be treated as a finite resource with diminishing marginal returns"</a>, describes an "attention budget" the model draws on as it parses large volumes of text, and names "context rot": as the window fills, the model's ability to accurately recall information from that context decreases. The stated goal is "finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome".<sup><a href="#fn4">4</a></sup> That is close to the opposite of letting the work expand to fill the space.</p>
+
+  <h2>What fills it without asking</h2>
+  <p class="sub">Parkinson's lady filled her day with the postcard. An agent's window fills with things nobody chose. Anthropic's documentation for Claude Code walks through a session's context and notes that it <a href="https://code.claude.com/docs/en/context-window" rel="noopener">"holds everything Claude knows about your session: your instructions, the files it reads, its own responses, and content that never appears in your terminal"</a>. Instruction files, tool names and skill descriptions are in before the first prompt. Each file read adds more, each test run adds its output, and an old conversation "crowds out the files you need next and costs tokens on every message".<sup><a href="#fn5">5</a></sup></p>
+  <p class="sub">The same vendor's best practices page adds the bill. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth.</a> Its advice is to clear between unrelated tasks and to compact with a focus, and it says subagents are still good for keeping noisy output out of your way. Running out of context, it says, is rarely the problem anymore, but a focused context still gets better answers and costs less.<sup><a href="#fn6">6</a></sup></p>
+
+  <h2>So does more room mean more work?</h2>
+  <p class="sub">More room means more goes in. Nothing above shows that an agent does more of the work you asked for when it has more space. The research shows two other things. People read a bigger allowance as a bigger task, and ask for more. And a fuller window recalls what's in it less reliably, so the extra room is paid for twice: once in tokens on every turn, and once in attention that no longer lands on the line that mattered.</p>
+  <p class="sub">That suggests a practical reading of Parkinson for anyone prompting an agent. Set the scope in words, not in room. Say what done looks like before the first file is opened, so the budget never stands in for the brief. Treat everything that enters the window as something that will be reread on every turn, and ask whether it earns that. Clear when the task changes. And when a session has run long, read the transcript and ask which parts of the window were filled by the task and which by the fact that there was room.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">The filling is recorded in the session history your coding agent already keeps: the prompt that set no scope, the file reads that followed, the test output, the correction that came an hour later. Cartographer reads that history and tells the session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. Moves are grouped into chapters, with marks for decisions, dead ends, fixes and pivots. A session that expanded to fill its window reads on the map as a long chapter of reading before the first move that changed anything, which is worth seeing before the next session gets the same room.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">C. Northcote Parkinson. <a href="https://www.economist.com/news/1955/11/19/parkinsons-law" rel="noopener">Parkinson's Law</a>. The Economist, November 19th 1955.</li>
+    <li id="fn2">Indranil Goswami and Oleg Urminsky. <a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/more-time-more-work-how-time-limits-bias-estimates-of-task-scope-and-project-duration/B5F9CFDA2F69E632D6B6D8ACEB2D90EB" rel="noopener">More time, more work: How time limits bias estimates of task scope and project duration</a>. Judgment and Decision Making, volume 15, number 6, pages 994 to 1008, November 2020.</li>
+    <li id="fn3">Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni and Percy Liang. <a href="https://aclanthology.org/2024.tacl-1.9/" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts</a>. Transactions of the Association for Computational Linguistics, volume 12, pages 157 to 173, 2024.</li>
+    <li id="fn4">Anthropic Applied AI team. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">Effective context engineering for AI agents</a>. Anthropic engineering blog, September 29th 2025.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/context-window" rel="noopener">Explore the context window</a>. Claude Code documentation.</li>
+    <li id="fn6">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

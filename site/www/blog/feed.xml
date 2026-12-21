@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 15:07:43 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 15:06:58 GMT</lastBuildDate>
+    <item>
+      <title>Parkinson's law and the agent that fills the context it's given</title>
+      <link>https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/parkinsons-law-and-the-context-an-agent-is-given</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Parkinson said work expands to fill the time. A 2020 study found longer limits make tasks look bigger. What that, a long-context paper and Anthropic's docs say.</description>
+    </item>
     <item>
       <title>Yak shaving in an agent session: when the side quest is the session</title>
       <link>https://codecartographer.dev/blog/yak-shaving-inside-an-agent-session</link>

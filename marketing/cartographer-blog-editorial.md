@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- Parkinson's law and the agent that fills the context it's given: does more room mean more work?
 - The five whys when the agent's fix worked and nobody knows why
 - Second-system effect when you ask an agent to rewrite the thing you already built
 - Reading the diff versus reading the transcript: what each one hides
