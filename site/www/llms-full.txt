@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-21.
+> Generated 2026-12-23.
 
 
 ---
@@ -1034,6 +1034,68 @@ The filling is recorded in the session history your coding agent already keeps: 
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# The five whys when the agent's fix worked and nobody knows why
+URL: https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why
+Description: Ohno's five whys, a program repair study, a debugging hypotheses study and Anthropic's docs on what to ask when the agent's fix passed and nobody knows why.
+
+## A machine that stopped
+
+Taiichi Ohno's habit has outlived him. Toyota still publishes it on its own site under the title "Ask 'why' five times about every matter", credited to Ohno.1 The Lean Enterprise Institute's lexicon describes the practice as asking why repeatedly whenever a problem is encountered, to get beyond the obvious symptoms to the root cause, and opens with Ohno's own example. A machine stopped. Why? There was an overload and the fuse blew. Why the overload? And on down the chain.2
+
+We've been thinking about a version of that machine Ohno never met. It was broken, we asked an agent to fix it, and the tests went green. Ohno's question still applies, only pointed the other way. Why does it work now? More often than we'd like, we don't know.
+
+Try the chain on a fix like that. Why did the test pass? Because the agent changed the retry logic. Why did changing the retry logic fix it? Because the agent said that was the cause. Why was that the cause? Silence. We've run out of whys at two, and the second one wasn't ours.
+
+## A passing test is not a why
+
+The chain matters because a green test is weaker evidence than it feels. In 2015 Edward Smith, Earl Barr, Claire Le Goues and Yuriy Brun studied automated program repair, where a tool generates patches until the tests pass. Earlier evaluations had judged patches with the same tests used to produce them, so the authors held out independent tests and checked against those. They found that overfitting patches tend to fix some behavior while breaking other behavior, that both tools they studied overfit, and that the human developers they compared against overfit to the tests they were given too.3
+
+That study predates coding agents and we won't stretch it to cover them. The point is older than any tool. A patch that satisfies the tests it was aimed at has been checked against those tests and nothing else. "It works" means "it passes what we ran". The why is what would tell us whether it also passes what we didn't.
+
+## Two hypotheses, and whose they are
+
+Debugging is hypothesis work, and people hold very few of them. In 2020 Abdulaziz Alaboudi and Thomas LaToza had 20 developers debug and record their hypotheses as they went. They found that developers had few hypotheses, about two per defect, and that having a correct hypothesis early strongly predicted later success. The paper's second study found that offering potential hypotheses made developers six times more likely to succeed.4 A 2013 interview study of 15 Microsoft engineers, by Lucas Layman and colleagues, began from the admission that "we know surprisingly little about how professional developers define debugging".5
+
+Here's what strikes us. If a person debugging alone holds two hypotheses, and an early correct one is what carries them, the hypotheses are the valuable part of the work. When an agent does the debugging, the hypotheses still exist. They're in its turns: "the timeout is probably too short", "this looks like a race on the cache". If we scrolled past them to reach the diff, we ended the session holding zero. The fix is ours now. The reasoning never was.
+
+## The problem with five
+
+The five whys have a well-known critic. In 2017 Alan Card argued in BMJ Quality & Safety that any single string of five whys can give only a blinkered view of the complex causal pathway that led to an incident, that the method assumes the most distant link, the fifth why, is the best place to intervene, and that it oversimplifies the exploration of a problem. He recommended against using it to investigate healthcare incidents, while allowing that it has value in teaching, where it reveals a distant cause behind a near one.6
+
+We think Card is right, and that his exception is our case. We're not investigating an incident. Nothing is on fire; the tests pass. What's missing is understanding, and the teaching use of the five whys is the one that manufactures understanding. We don't need the fifth why to be the one true cause. We need to get past the second.
+
+## Asking the agent why
+
+Ask the one that made the fix, while the session is still open. Anthropic's guide to Claude Code is blunt about the alternative: "All tests pass" on its own tells you very little, so ask for evidence, the command that ran and its output. The same page lists, among the reasons a session goes wrong, that Claude said it was done and it wasn't quite, usually because it had no way to check its own work.7
+
+So we ask the whys in the session and treat each answer as a hypothesis rather than a verdict. Why did this change fix it? What was failing before, mechanically, and what does the new code do differently at that point? What else reads the thing you changed? What input would make this fix fail? Each answer is a claim we can check: open the file, run the one test, feed it the input. If the answers run out at "because that was the bug", we've learned something too. The fix is a guess that happened to pass, and it goes back in for a second look before it ships.
+
+## Where Cartographer fits
+
+The whys are already in the session history your coding agent keeps, between the prompt that said "fix it" and the diff that did. Cartographer reads that history and tells the session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. The third part is this post's subject: the file that changed shape, the test that now passes, the assumption that got baked in. Fixes are marked, and every move has to cite its evidence in the record, so a fix nobody understood shows up as a move whose consequence is thin. That's a good place to start asking why.
+
+## Sources
+
+- Taiichi Ohno. Ask 'why' five times about every matter. Toyota Traditions, Toyota Motor Corporation, March 2006.
+
+- Lean Enterprise Institute. Five Whys. Lean Lexicon.
+
+- Edward K. Smith, Earl T. Barr, Claire Le Goues and Yuriy Brun. Is the Cure Worse Than the Disease? Overfitting in Automated Program Repair. Proceedings of the 2015 Joint Meeting of the European Software Engineering Conference and the ACM SIGSOFT Symposium on the Foundations of Software Engineering, pages 532 to 543, 2015.
+
+- Abdulaziz Alaboudi and Thomas D. LaToza. Using Hypotheses as a Debugging Aid. IEEE Symposium on Visual Languages and Human-Centric Computing, 2020.
+
+- Lucas Layman, Madeline Diep, Meiyappan Nagappan, Robert DeLine and Gina Venolia. Debugging Revisited: Toward Understanding the Debugging Needs of Contemporary Software Developers. ACM/IEEE International Symposium on Empirical Software Engineering and Measurement, October 2013.
+
+- Alan J. Card. The problem with '5 whys'. BMJ Quality & Safety, volume 26, number 8, pages 671 to 677, 2017.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The five whys when the agent's fix worked and nobody knows why</title>
+<meta name="description" content="Ohno's five whys, a program repair study, a debugging hypotheses study and Anthropic's docs on what to ask when the agent's fix passed and nobody knows why.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why">
+<meta property="og:title" content="The five whys when the agent's fix worked and nobody knows why">
+<meta property="og:description" content="Ohno's five whys, a program repair study, a debugging hypotheses study and Anthropic's docs on what to ask when the agent's fix passed and nobody knows why.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The five whys when the agent's fix worked and nobody knows why","description":"Ohno's five whys, a program repair study, a debugging hypotheses study and Anthropic's docs on what to ask when the agent's fix passed and nobody knows why.","url":"https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why","mainEntityOfPage":"https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"The five whys when the agent's fix worked and nobody knows why","item":"https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>The five whys when the agent's fix worked and nobody knows why</h1>
+  <p class="lead">Toyota taught the world to ask why five times until the root cause shows. A coding agent hands us the opposite puzzle: the fix worked, the tests pass, and nobody can say why. A program repair study, a study of debugging hypotheses, the method's best-known critic and the vendor's own docs each have something to say about getting past the second why.</p>
+  <p class="meta">By Team Cartographer · December 23rd 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>A machine that stopped</h2>
+  <p class="sub">Taiichi Ohno's habit has outlived him. Toyota still publishes it on its own site under the title <a href="https://www.toyota-global.com/company/toyota_traditions/quality/mar_apr_2006.html" rel="noopener">"Ask 'why' five times about every matter"</a>, credited to Ohno.<sup><a href="#fn1">1</a></sup> The Lean Enterprise Institute's lexicon describes the practice as <a href="https://www.lean.org/lexicon-terms/five-whys/" rel="noopener">asking why repeatedly whenever a problem is encountered, to get beyond the obvious symptoms to the root cause</a>, and opens with Ohno's own example. A machine stopped. Why? There was an overload and the fuse blew. Why the overload? And on down the chain.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">We've been thinking about a version of that machine Ohno never met. It was broken, we asked an agent to fix it, and the tests went green. Ohno's question still applies, only pointed the other way. Why does it work now? More often than we'd like, we don't know.</p>
+  <p class="sub">Try the chain on a fix like that. Why did the test pass? Because the agent changed the retry logic. Why did changing the retry logic fix it? Because the agent said that was the cause. Why was that the cause? Silence. We've run out of whys at two, and the second one wasn't ours.</p>
+
+  <h2>A passing test is not a why</h2>
+  <p class="sub">The chain matters because a green test is weaker evidence than it feels. In 2015 Edward Smith, Earl Barr, Claire Le Goues and Yuriy Brun studied automated program repair, where a tool generates patches until the tests pass. Earlier evaluations had judged patches with the same tests used to produce them, so the authors held out independent tests and checked against those. They found that <a href="https://people.cs.umass.edu/~brun/pubs/pubs/Smith15fse.pdf" rel="noopener">overfitting patches tend to fix some behavior while breaking other behavior</a>, that both tools they studied overfit, and that the human developers they compared against overfit to the tests they were given too.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">That study predates coding agents and we won't stretch it to cover them. The point is older than any tool. A patch that satisfies the tests it was aimed at has been checked against those tests and nothing else. "It works" means "it passes what we ran". The why is what would tell us whether it also passes what we didn't.</p>
+
+  <h2>Two hypotheses, and whose they are</h2>
+  <p class="sub">Debugging is hypothesis work, and people hold very few of them. In 2020 Abdulaziz Alaboudi and Thomas LaToza had 20 developers debug and record their hypotheses as they went. They found that <a href="https://arxiv.org/abs/2005.13652" rel="noopener">developers had few hypotheses, about two per defect, and that having a correct hypothesis early strongly predicted later success</a>. The paper's second study found that offering potential hypotheses made developers six times more likely to succeed.<sup><a href="#fn4">4</a></sup> A 2013 interview study of 15 Microsoft engineers, by Lucas Layman and colleagues, began from the admission that <a href="https://www.microsoft.com/en-us/research/?p=355373" rel="noopener">"we know surprisingly little about how professional developers define debugging"</a>.<sup><a href="#fn5">5</a></sup></p>
+  <p class="sub">Here's what strikes us. If a person debugging alone holds two hypotheses, and an early correct one is what carries them, the hypotheses are the valuable part of the work. When an agent does the debugging, the hypotheses still exist. They're in its turns: "the timeout is probably too short", "this looks like a race on the cache". If we scrolled past them to reach the diff, we ended the session holding zero. The fix is ours now. The reasoning never was.</p>
+
+  <h2>The problem with five</h2>
+  <p class="sub">The five whys have a well-known critic. In 2017 Alan Card argued in BMJ Quality &amp; Safety that <a href="https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full" rel="noopener">any single string of five whys can give only a blinkered view of the complex causal pathway that led to an incident</a>, that the method assumes the most distant link, the fifth why, is the best place to intervene, and that it oversimplifies the exploration of a problem. Card recommended against using it to investigate healthcare incidents, while allowing that it has value in teaching, where it reveals a distant cause behind a near one.<sup><a href="#fn6">6</a></sup></p>
+  <p class="sub">We think Card is right, and that his exception is our case. We're not investigating an incident. Nothing is on fire; the tests pass. What's missing is understanding, and the teaching use of the five whys is the one that manufactures understanding. We don't need the fifth why to be the one true cause. We need to get past the second.</p>
+
+  <h2>Asking the agent why</h2>
+  <p class="sub">Ask the one that made the fix, while the session is still open. Anthropic's guide to Claude Code is blunt about the alternative: <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">"All tests pass" on its own tells you very little</a>, so ask for evidence, the command that ran and its output. The same page lists, among the reasons a session goes wrong, that Claude said it was done and it wasn't quite, usually because it had no way to check its own work.<sup><a href="#fn7">7</a></sup></p>
+  <p class="sub">So we ask the whys in the session and treat each answer as a hypothesis rather than a verdict. Why did this change fix it? What was failing before, mechanically, and what does the new code do differently at that point? What else reads the thing you changed? What input would make this fix fail? Each answer is a claim we can check: open the file, run the one test, feed it the input. If the answers run out at "because that was the bug", we've learned something too. The fix is a guess that happened to pass, and it goes back in for a second look before it ships.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">The whys are already in the session history your coding agent keeps, between the prompt that said "fix it" and the diff that did. Cartographer reads that history and tells the session back as a list of moves, each recording what you did, what the agent did with it, what that meant technically, how it turned out and how you responded. The third part is this post's subject: the file that changed shape, the test that now passes, the assumption that got baked in. Fixes are marked, and every move has to cite its evidence in the record, so a fix nobody understood shows up as a move whose consequence is thin. That's a good place to start asking why.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Taiichi Ohno. <a href="https://www.toyota-global.com/company/toyota_traditions/quality/mar_apr_2006.html" rel="noopener">Ask 'why' five times about every matter</a>. Toyota Traditions, Toyota Motor Corporation, March 2006.</li>
+    <li id="fn2">Lean Enterprise Institute. <a href="https://www.lean.org/lexicon-terms/five-whys/" rel="noopener">Five Whys</a>. Lean Lexicon.</li>
+    <li id="fn3">Edward K. Smith, Earl T. Barr, Claire Le Goues and Yuriy Brun. <a href="https://people.cs.umass.edu/~brun/pubs/pubs/Smith15fse.pdf" rel="noopener">Is the Cure Worse Than the Disease? Overfitting in Automated Program Repair</a>. Proceedings of the 2015 Joint Meeting of the European Software Engineering Conference and the ACM SIGSOFT Symposium on the Foundations of Software Engineering, pages 532 to 543, 2015.</li>
+    <li id="fn4">Abdulaziz Alaboudi and Thomas D. LaToza. <a href="https://arxiv.org/abs/2005.13652" rel="noopener">Using Hypotheses as a Debugging Aid</a>. IEEE Symposium on Visual Languages and Human-Centric Computing, 2020.</li>
+    <li id="fn5">Lucas Layman, Madeline Diep, Meiyappan Nagappan, Robert DeLine and Gina Venolia. <a href="https://www.microsoft.com/en-us/research/?p=355373" rel="noopener">Debugging Revisited: Toward Understanding the Debugging Needs of Contemporary Software Developers</a>. ACM/IEEE International Symposium on Empirical Software Engineering and Measurement, October 2013.</li>
+    <li id="fn6">Alan J. Card. <a href="https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full" rel="noopener">The problem with '5 whys'</a>. BMJ Quality &amp; Safety, volume 26, number 8, pages 671 to 677, 2017.</li>
+    <li id="fn7">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
