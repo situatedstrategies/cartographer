@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 15:06:36 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 15:07:55 GMT</lastBuildDate>
+    <item>
+      <title>The second-system effect when an agent rewrites what you built</title>
+      <link>https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.</description>
+    </item>
     <item>
       <title>The five whys when the agent's fix worked and nobody knows why</title>
       <link>https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why</link>

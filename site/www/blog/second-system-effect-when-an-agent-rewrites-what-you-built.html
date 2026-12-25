@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The second-system effect when an agent rewrites what you built</title>
+<meta name="description" content="Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built">
+<meta property="og:title" content="The second-system effect when an agent rewrites what you built">
+<meta property="og:description" content="Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The second-system effect when an agent rewrites what you built","description":"Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.","url":"https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built","mainEntityOfPage":"https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"The second-system effect when an agent rewrites what you built","item":"https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>The second-system effect when an agent rewrites what you built</h1>
+  <p class="lead">Fred Brooks warned that the second system a designer builds is the most dangerous one, because the ideas held back from the first get poured in. Asking a coding agent to rewrite something you already built is that second system on fast forward. What Brooks, Joel Spolsky, Lehman's laws of software evolution, an experiment on over-requirement and the vendor's own docs say about keeping a rewrite the size of the problem.</p>
+  <p class="meta">By Team Cartographer · December 25th 2026 · 4 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The most dangerous system</h2>
+  <p class="sub">The warning is more than fifty years old. In <em>The Mythical Man-Month</em>, Frederick P. Brooks gave a chapter to what he called the second-system effect. An architect's first system is careful, because the architect knows the ground is new, and the embellishments that occur along the way get set aside for later. Then later arrives. Brooks wrote that <a href="https://web.eecs.umich.edu/~weimerw/2018-481/readings/mythical-man-month.pdf" rel="noopener">the general tendency is to over-design the second system, using all the ideas and frills that were cautiously sidetracked on the first one</a>, and he called that second system the most dangerous system a man ever designs. The remedy he put in the heading of that section was self-discipline.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The pattern is smaller now, and much faster. You built a thing, perhaps with an agent, perhaps in a weekend. It works. It's also a little ugly, and along the way you set aside a dozen ideas that weren't worth the risk. Then one evening the prompt writes itself: rewrite this properly. The agent asks nothing of your discipline, and every sidetracked frill is right there, ready to be typed.</p>
+
+  <h2>What the old code knows</h2>
+  <p class="sub">In April 2000 Joel Spolsky wrote that Netscape's decision to rewrite its browser from scratch was <a href="https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/" rel="noopener">the single worst strategic mistake that any software company can make</a>. Programmers want to throw code away, he said, because they think it's a mess, and that follows from what he called a cardinal, fundamental law of programming: it's harder to read code than to write it. The hairy lines in an old function are usually bug fixes. "When you throw away code and start from scratch, you are throwing away all that knowledge. All those collected bug fixes. Years of programming work." His alternative was to fix the slow part, which was small, rather than rewrite the whole thing.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">That reading cost is exactly the one an agent appears to remove. It reads the old code in seconds, so a rewrite feels nearly free. But what it reads is the code. The reason a line is there, the bug it closed, isn't in the code unless somebody wrote it down. An agent can carry every line across to the new version. It can't carry across a reason that was never recorded, and neither can you.</p>
+
+  <h2>Change is the normal state</h2>
+  <p class="sub">Part of what makes old code look like a mess is that it has been used. In 1996 Meir Lehman restated his laws of software evolution. The first, continuing change, says that <a href="https://www.cs.kent.edu/~jmaletic/cs63902/Papers/Lehman96.pdf" rel="noopener">an E-type program that is used must be continually adapted else it becomes progressively less satisfactory</a>. The second, increasing complexity, says that as a program is evolved its complexity increases unless work is done to maintain or reduce it.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">Read together, those laws take some of the shame out of the first system. Used software accumulates adaptations, and adaptations add complexity. That isn't a verdict on the first build. It's what Lehman says happens to programs people use. A rewrite sets the complexity back to zero, and then the same two laws start again on the new code. The second law also names the alternative: reducing complexity is work you can do on the program you already have.</p>
+
+  <h2>Why the list grows while you write it</h2>
+  <p class="sub">The second-system effect has a mechanism, and there's some evidence for it. In 2015 Ofira Shmueli, Nava Pliskin and Lior Fink published an experiment on over-requirement, the practice of specifying more than a system needs. Their hypothesis was that <a href="https://cris.bgu.ac.il/en/publications/explaining-over-requirement-in-software-development-projects-an-e/" rel="noopener">over-requirement stems partly from the emotional involvement of developers with the software features they specify</a>. More than 200 participants were asked to specify a nice-to-have feature, and the results confirmed the existence of the behavioral effects they studied, and their influence on over-requirement.<sup><a href="#fn4">4</a></sup></p>
+  <p class="sub">A rewrite is where that bites hardest, because the features are yours twice: once as the ideas you shelved during the first build, again as the spec you write for the second. If specifying a feature makes a person value it more, every line you add to the rewrite prompt gets a little harder to cut. The shelf empties into the prompt, and the prompt is the second system.</p>
+
+  <h2>Telling the agent how big</h2>
+  <p class="sub">The vendor's docs describe a default that helps here. Anthropic's guide to Claude Code says that <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude tends to read a request conservatively and build the smallest thing that satisfies it</a>, since it can't see how much you were hoping for. The guide offers the phrase "be ambitious" for when you want the fuller version, and describes that as telling Claude about scope, which only you know.<sup><a href="#fn5">5</a></sup> For a rewrite, that cuts the other way. The conservative default is on your side, and the words that undo it are the words the second-system effect wants you to type.</p>
+  <p class="sub">So write the rewrite's spec as a list of what the first version does wrong, not what the second one could do. Every shelved idea gets one line: in or out, and why. Then ask for the smallest rewrite that fixes the listed faults. The same guide suggests having Claude interview you until the answers add up to a spec, then starting a fresh session to build from it.<sup><a href="#fn5">5</a></sup> And keep the first system. The checkpointing docs list <a href="https://code.claude.com/docs/en/checkpointing" rel="noopener">exploring alternatives, trying different implementation approaches without losing your starting point</a>, among the uses of checkpoints, and add that they are not a replacement for version control.<sup><a href="#fn6">6</a></sup> A rewrite on a branch, with the working version still on main, is a second system you can walk away from.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">The ideas Brooks said to be disciplined about are already written down, in the session history your coding agent keeps from the first build: the prompts you backed away from, the corrections, the dead ends. Cartographer reads that history and tells each session back as a list of moves, with marks that call out decisions, dead ends, fixes and pivots. Read before a rewrite, that record is the list of what you sidetracked and why, and it's worth having in hand before you type the first prompt.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Frederick P. Brooks, Jr. <a href="https://web.eecs.umich.edu/~weimerw/2018-481/readings/mythical-man-month.pdf" rel="noopener">The Mythical Man-Month: Essays on Software Engineering, Anniversary Edition</a>, chapter 5, "The Second-System Effect". Addison-Wesley, 1995; first published 1975.</li>
+    <li id="fn2">Joel Spolsky. <a href="https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/" rel="noopener">Things You Should Never Do, Part I</a>. Joel on Software, April 6th 2000.</li>
+    <li id="fn3">M. M. Lehman. <a href="https://www.cs.kent.edu/~jmaletic/cs63902/Papers/Lehman96.pdf" rel="noopener">Laws of Software Evolution Revisited</a>. Software Process Technology, EWSPT 1996, Lecture Notes in Computer Science volume 1149, pages 108 to 124, 1996.</li>
+    <li id="fn4">Ofira Shmueli, Nava Pliskin and Lior Fink. <a href="https://cris.bgu.ac.il/en/publications/explaining-over-requirement-in-software-development-projects-an-e/" rel="noopener">Explaining over-requirement in software development projects: An experimental investigation of behavioral effects</a>. International Journal of Project Management, volume 33, number 2, pages 380 to 394, 2015.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>. Claude Code documentation.</li>
+    <li id="fn6">Anthropic. <a href="https://code.claude.com/docs/en/checkpointing" rel="noopener">Checkpointing</a>. Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

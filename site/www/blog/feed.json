@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built",
+      "url": "https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built",
+      "title": "The second-system effect when an agent rewrites what you built",
+      "summary": "Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.",
+      "date_published": "2026-12-25T12:00:00Z",
+      "date_modified": "2026-12-25T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why",
       "url": "https://codecartographer.dev/blog/five-whys-when-the-agents-fix-worked-and-nobody-knows-why",
       "title": "The five whys when the agent's fix worked and nobody knows why",

@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-23.
+> Generated 2026-12-25.
 
 
 ---
@@ -1065,7 +1065,7 @@ Here's what strikes us. If a person debugging alone holds two hypotheses, and an
 
 ## The problem with five
 
-The five whys have a well-known critic. In 2017 Alan Card argued in BMJ Quality & Safety that any single string of five whys can give only a blinkered view of the complex causal pathway that led to an incident, that the method assumes the most distant link, the fifth why, is the best place to intervene, and that it oversimplifies the exploration of a problem. He recommended against using it to investigate healthcare incidents, while allowing that it has value in teaching, where it reveals a distant cause behind a near one.6
+The five whys have a well-known critic. In 2017 Alan Card argued in BMJ Quality & Safety that any single string of five whys can give only a blinkered view of the complex causal pathway that led to an incident, that the method assumes the most distant link, the fifth why, is the best place to intervene, and that it oversimplifies the exploration of a problem. Card recommended against using it to investigate healthcare incidents, while allowing that it has value in teaching, where it reveals a distant cause behind a near one.6
 
 We think Card is right, and that his exception is our case. We're not investigating an incident. Nothing is on fire; the tests pass. What's missing is understanding, and the teaching use of the five whys is the one that manufactures understanding. We don't need the fifth why to be the one true cause. We need to get past the second.
 
@@ -1096,6 +1096,64 @@ The whys are already in the session history your coding agent keeps, between the
 - Anthropic. Best practices for Claude Code. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# The second-system effect when an agent rewrites what you built
+URL: https://codecartographer.dev/blog/second-system-effect-when-an-agent-rewrites-what-you-built
+Description: Brooks called the second system the most dangerous one. What that, Spolsky, Lehman's laws, an experiment and Anthropic's docs say about asking an agent to rewrite.
+
+## The most dangerous system
+
+The warning is more than fifty years old. In The Mythical Man-Month, Frederick P. Brooks gave a chapter to what he called the second-system effect. An architect's first system is careful, because the architect knows the ground is new, and the embellishments that occur along the way get set aside for later. Then later arrives. Brooks wrote that the general tendency is to over-design the second system, using all the ideas and frills that were cautiously sidetracked on the first one, and he called that second system the most dangerous system a man ever designs. The remedy he put in the heading of that section was self-discipline.1
+
+The pattern is smaller now, and much faster. You built a thing, perhaps with an agent, perhaps in a weekend. It works. It's also a little ugly, and along the way you set aside a dozen ideas that weren't worth the risk. Then one evening the prompt writes itself: rewrite this properly. The agent asks nothing of your discipline, and every sidetracked frill is right there, ready to be typed.
+
+## What the old code knows
+
+In April 2000 Joel Spolsky wrote that Netscape's decision to rewrite its browser from scratch was the single worst strategic mistake that any software company can make. Programmers want to throw code away, he said, because they think it's a mess, and that follows from what he called a cardinal, fundamental law of programming: it's harder to read code than to write it. The hairy lines in an old function are usually bug fixes. "When you throw away code and start from scratch, you are throwing away all that knowledge. All those collected bug fixes. Years of programming work." His alternative was to fix the slow part, which was small, rather than rewrite the whole thing.2
+
+That reading cost is exactly the one an agent appears to remove. It reads the old code in seconds, so a rewrite feels nearly free. But what it reads is the code. The reason a line is there, the bug it closed, isn't in the code unless somebody wrote it down. An agent can carry every line across to the new version. It can't carry across a reason that was never recorded, and neither can you.
+
+## Change is the normal state
+
+Part of what makes old code look like a mess is that it has been used. In 1996 Meir Lehman restated his laws of software evolution. The first, continuing change, says that an E-type program that is used must be continually adapted else it becomes progressively less satisfactory. The second, increasing complexity, says that as a program is evolved its complexity increases unless work is done to maintain or reduce it.3
+
+Read together, those laws take some of the shame out of the first system. Used software accumulates adaptations, and adaptations add complexity. That isn't a verdict on the first build. It's what Lehman says happens to programs people use. A rewrite sets the complexity back to zero, and then the same two laws start again on the new code. The second law also names the alternative: reducing complexity is work you can do on the program you already have.
+
+## Why the list grows while you write it
+
+The second-system effect has a mechanism, and there's some evidence for it. In 2015 Ofira Shmueli, Nava Pliskin and Lior Fink published an experiment on over-requirement, the practice of specifying more than a system needs. Their hypothesis was that over-requirement stems partly from the emotional involvement of developers with the software features they specify. More than 200 participants were asked to specify a nice-to-have feature, and the results confirmed the existence of the behavioral effects they studied, and their influence on over-requirement.4
+
+A rewrite is where that bites hardest, because the features are yours twice: once as the ideas you shelved during the first build, again as the spec you write for the second. If specifying a feature makes a person value it more, every line you add to the rewrite prompt gets a little harder to cut. The shelf empties into the prompt, and the prompt is the second system.
+
+## Telling the agent how big
+
+The vendor's docs describe a default that helps here. Anthropic's guide to Claude Code says that Claude tends to read a request conservatively and build the smallest thing that satisfies it, since it can't see how much you were hoping for. The guide offers the phrase "be ambitious" for when you want the fuller version, and describes that as telling Claude about scope, which only you know.5 For a rewrite, that cuts the other way. The conservative default is on your side, and the words that undo it are the words the second-system effect wants you to type.
+
+So write the rewrite's spec as a list of what the first version does wrong, not what the second one could do. Every shelved idea gets one line: in or out, and why. Then ask for the smallest rewrite that fixes the listed faults. The same guide suggests having Claude interview you until the answers add up to a spec, then starting a fresh session to build from it.5 And keep the first system. The checkpointing docs list exploring alternatives, trying different implementation approaches without losing your starting point, among the uses of checkpoints, and add that they are not a replacement for version control.6 A rewrite on a branch, with the working version still on main, is a second system you can walk away from.
+
+## Where Cartographer fits
+
+The ideas Brooks said to be disciplined about are already written down, in the session history your coding agent keeps from the first build: the prompts you backed away from, the corrections, the dead ends. Cartographer reads that history and tells each session back as a list of moves, with marks that call out decisions, dead ends, fixes and pivots. Read before a rewrite, that record is the list of what you sidetracked and why, and it's worth having in hand before you type the first prompt.
+
+## Sources
+
+- Frederick P. Brooks, Jr. The Mythical Man-Month: Essays on Software Engineering, Anniversary Edition, chapter 5, "The Second-System Effect". Addison-Wesley, 1995; first published 1975.
+
+- Joel Spolsky. Things You Should Never Do, Part I. Joel on Software, April 6th 2000.
+
+- M. M. Lehman. Laws of Software Evolution Revisited. Software Process Technology, EWSPT 1996, Lecture Notes in Computer Science volume 1149, pages 108 to 124, 1996.
+
+- Ofira Shmueli, Nava Pliskin and Lior Fink. Explaining over-requirement in software development projects: An experimental investigation of behavioral effects. International Journal of Project Management, volume 33, number 2, pages 380 to 394, 2015.
+
+- Anthropic. Best practices for Claude Code. Claude Code documentation.
+
+- Anthropic. Checkpointing. Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 
