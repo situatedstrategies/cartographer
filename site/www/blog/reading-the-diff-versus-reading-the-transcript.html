@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the diff versus reading the transcript: what each one hides</title>
+<meta name="description" content="A diff shows two states and no time. A transcript shows time but not the end state. What git's manual, two Microsoft studies and Anthropic's docs say.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript">
+<meta property="og:title" content="Reading the diff versus reading the transcript: what each one hides">
+<meta property="og:description" content="A diff shows two states and no time. A transcript shows time but not the end state. What git's manual, two Microsoft studies and Anthropic's docs say.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reading the diff versus reading the transcript: what each one hides","description":"A diff shows two states and no time. A transcript shows time but not the end state. What git's manual, two Microsoft studies and Anthropic's docs say.","url":"https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript","mainEntityOfPage":"https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Reading the diff versus reading the transcript: what each one hides","item":"https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Reading the diff versus reading the transcript: what each one hides</h1>
+  <p class="lead">A diff compares two states and says nothing about how one became the other. A transcript records every step and says nothing about where the code ended up, or about anything that happened outside the agent's tools. What git's own manual, two studies at Microsoft of how engineers understand changes, and the vendor's docs on what a session transcript holds say about reading both, and in what order.</p>
+  <p class="meta">By Team Cartographer · December 27th 2026 · 5 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>Two documents about one afternoon</h2>
+  <p class="sub">We've all done it. The agent finishes, we open the diff, read it top to bottom, and call the work reviewed. The transcript sits on disk, unread. Or the reverse: we watched the whole session and never read the final diff as a whole. Both documents describe the same afternoon. Neither one is the afternoon, and each leaves out something the other keeps.</p>
+
+  <h2>What a diff is for</h2>
+  <p class="sub">Git's own manual says what the diff command does in its first sentence. It will <a href="https://github.com/git/git/blob/master/Documentation/git-diff.adoc" rel="noopener">show changes between the working tree and the index or a tree</a>, between the index and a tree, between two trees, or between two files on disk.<sup><a href="#fn1">1</a></sup> Notice what that sentence doesn't contain: time. A diff compares two states. It doesn't record how one became the other, what was tried in between, or in what order. A session where the agent wrote a function three ways and kept the third produces the same diff as a session where it wrote it once. Whatever was reverted leaves no line.</p>
+  <p class="sub">That isn't a flaw. It's the design, and it makes the diff the right document for one question: what is true now? But it limits what a reader can know. In 2012 Yida Tao and colleagues collected 180 survey responses from engineers and program managers at Microsoft about how they understand code changes. Of the information needs they listed, <a href="https://www.microsoft.com/en-us/research/publication/how-do-software-engineers-understand-code-changes-an-exploratory-study-in-industry/" rel="noopener">the rationale of a change was rated the most important</a>. The surprise was that participants also rated it easy to get, and follow-up interviews showed that ease rested heavily on the availability and quality of the change description.<sup><a href="#fn2">2</a></sup> One participant described reviewing a change labelled "refactor code" that was far more than a refactor, and wondered whether it had been for cache locality, load time, build time, political divisions within the team, readability, preparation for a new feature, or idle hands. The diff couldn't say. The same study found that "does this change break any code elsewhere?" was the most needed information that was hard to acquire, and that working out how a change alters a program's dynamic behaviour needs more than simple textual differencing.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">A year later Alberto Bacchelli and Christian Bird, who observed, interviewed and surveyed developers at Microsoft, reported that <a href="https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/" rel="noopener">code and change understanding is the key aspect of code reviewing</a>, and that developers use a wide range of mechanisms to meet that need, most of them not met by their tools.<sup><a href="#fn3">3</a></sup> The diff viewer was the tool. Understanding was the thing it didn't carry.</p>
+
+  <h2>What a transcript holds</h2>
+  <p class="sub">The transcript is the other document, and it has what the diff drops. Anthropic's documentation for the Claude Code data directory puts it plainly: <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">anything that passes through a tool is written to a transcript on disk</a>, including file contents, command output and pasted text, and the transcript holds the session's messages, tool calls and tool results.<sup><a href="#fn4">4</a></sup> That's the order. That's the three versions of the function. That's the test that failed before it passed, and the moment we typed "no, not like that". The rationale Tao's participants needed a description for is in there too, in our own prompts, if we said it when we asked.</p>
+
+  <h2>What a transcript hides</h2>
+  <p class="sub">A transcript is a record of a conversation, though, not of a codebase. It has blind spots of its own.</p>
+  <ul class="list">
+    <li><strong>The end state.</strong> The transcript shows edits as a sequence. The final shape of a file is only there by implication, as the sum of every edit that touched it. Reading a transcript, it's easy to believe a change is in the code when a later edit quietly overwrote it. The diff is where the file actually is.</li>
+    <li><strong>Everything outside the tools.</strong> That sentence from the docs cuts both ways. An edit we made by hand between prompts, a test we ran in another terminal, a decision we made on a walk: none of it passed through a tool, so none of it was written.<sup><a href="#fn4">4</a></sup> The transcript is complete about the agent and silent about us.</li>
+    <li><strong>What the agent was working from.</strong> In a long session, Claude Code's <a href="https://code.claude.com/docs/en/sessions" rel="noopener">compact command replaces history with a summary</a>.<sup><a href="#fn5">5</a></sup> After compaction, the context window guide says, a file shown with a "Referenced file" label means <a href="https://code.claude.com/docs/en/context-window" rel="noopener">Claude has only that file's path</a>.<sup><a href="#fn6">6</a></sup> So late in a long session the transcript on disk and the agent's working view of the session are different documents. The transcript records what passed through. It doesn't record what the agent still had in front of it when it made the next edit.</li>
+    <li><strong>Time.</strong> The same directory docs say Claude Code <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">deletes transcripts once they're older than a retention period that defaults to 30 days</a>.<sup><a href="#fn4">4</a></sup> A committed diff doesn't expire. The transcript does, unless we do something about it.</li>
+  </ul>
+
+  <h2>Reading both, in order</h2>
+  <p class="sub">What we've settled on is a sequence, not a preference. The diff first, read as a whole, to learn what's true now. Then the transcript, to learn why it's true and what it cost: the versions that lost, the correction that changed direction. Then the step the research keeps pointing at. Write the change description. Tao's participants said the rationale was easy to get when the description was good and baffling when it wasn't.<sup><a href="#fn2">2</a></sup> We have one document that holds the rationale and one that holds the result. The description is where they meet, and it's the only one of the three that will still be there when the transcript has aged out.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and tells each session back as a list of moves. Each move records what you did, what the agent did with it, what that meant technically, how it turned out, and how you responded, with the outcome judged from the record rather than from tone. It's a reading of the transcript, built to sit beside the diff.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Git project. <a href="https://github.com/git/git/blob/master/Documentation/git-diff.adoc" rel="noopener">git-diff documentation</a>. Git source repository, Documentation/git-diff.adoc.</li>
+    <li id="fn2">Yida Tao, Yingnong Dang, Tao Xie, Dongmei Zhang and Sunghun Kim. <a href="https://www.microsoft.com/en-us/research/publication/how-do-software-engineers-understand-code-changes-an-exploratory-study-in-industry/" rel="noopener">How Do Software Engineers Understand Code Changes? An Exploratory Study in Industry</a>. Proceedings of the ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE 2012), November 2012.</li>
+    <li id="fn3">Alberto Bacchelli and Christian Bird. <a href="https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/" rel="noopener">Expectations, Outcomes, and Challenges of Modern Code Review</a>. Proceedings of the International Conference on Software Engineering (ICSE 2013), IEEE, May 2013.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">Explore the .claude directory</a>, section "Application data". Claude Code documentation.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/sessions" rel="noopener">Manage sessions</a>. Claude Code documentation.</li>
+    <li id="fn6">Anthropic. <a href="https://code.claude.com/docs/en/context-window" rel="noopener">Explore the context window</a>, section "What survives compaction". Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

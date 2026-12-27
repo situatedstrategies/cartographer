@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-25.
+> Generated 2026-12-27.
 
 
 ---
@@ -1154,6 +1154,66 @@ The ideas Brooks said to be disciplined about are already written down, in the s
 - Anthropic. Checkpointing. Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Reading the diff versus reading the transcript: what each one hides
+URL: https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript
+Description: A diff shows two states and no time. A transcript shows time but not the end state. What git's manual, two Microsoft studies and Anthropic's docs say.
+
+## Two documents about one afternoon
+
+We've all done it. The agent finishes, we open the diff, read it top to bottom, and call the work reviewed. The transcript sits on disk, unread. Or the reverse: we watched the whole session and never read the final diff as a whole. Both documents describe the same afternoon. Neither one is the afternoon, and each leaves out something the other keeps.
+
+## What a diff is for
+
+Git's own manual says what the diff command does in its first sentence. It will show changes between the working tree and the index or a tree, between the index and a tree, between two trees, or between two files on disk.1 Notice what that sentence doesn't contain: time. A diff compares two states. It doesn't record how one became the other, what was tried in between, or in what order. A session where the agent wrote a function three ways and kept the third produces the same diff as a session where it wrote it once. Whatever was reverted leaves no line.
+
+That isn't a flaw. It's the design, and it makes the diff the right document for one question: what is true now? But it limits what a reader can know. In 2012 Yida Tao and colleagues collected 180 survey responses from engineers and program managers at Microsoft about how they understand code changes. Of the information needs they listed, the rationale of a change was rated the most important. The surprise was that participants also rated it easy to get, and follow-up interviews showed that ease rested heavily on the availability and quality of the change description.2 One participant described reviewing a change labelled "refactor code" that was far more than a refactor, and wondered whether it had been for cache locality, load time, build time, political divisions within the team, readability, preparation for a new feature, or idle hands. The diff couldn't say. The same study found that "does this change break any code elsewhere?" was the most needed information that was hard to acquire, and that working out how a change alters a program's dynamic behaviour needs more than simple textual differencing.2
+
+A year later Alberto Bacchelli and Christian Bird, who observed, interviewed and surveyed developers at Microsoft, reported that code and change understanding is the key aspect of code reviewing, and that developers use a wide range of mechanisms to meet that need, most of them not met by their tools.3 The diff viewer was the tool. Understanding was the thing it didn't carry.
+
+## What a transcript holds
+
+The transcript is the other document, and it has what the diff drops. Anthropic's documentation for the Claude Code data directory puts it plainly: anything that passes through a tool is written to a transcript on disk, including file contents, command output and pasted text, and the transcript holds the session's messages, tool calls and tool results.4 That's the order. That's the three versions of the function. That's the test that failed before it passed, and the moment we typed "no, not like that". The rationale Tao's participants needed a description for is in there too, in our own prompts, if we said it when we asked.
+
+## What a transcript hides
+
+A transcript is a record of a conversation, though, not of a codebase. It has blind spots of its own.
+
+- The end state. The transcript shows edits as a sequence. The final shape of a file is only there by implication, as the sum of every edit that touched it. Reading a transcript, it's easy to believe a change is in the code when a later edit quietly overwrote it. The diff is where the file actually is.
+
+- Everything outside the tools. That sentence from the docs cuts both ways. An edit we made by hand between prompts, a test we ran in another terminal, a decision we made on a walk: none of it passed through a tool, so none of it was written.4 The transcript is complete about the agent and silent about us.
+
+- What the agent was working from. In a long session, Claude Code's compact command replaces history with a summary.5 After compaction, the context window guide says, a file shown with a "Referenced file" label means Claude has only that file's path.6 So late in a long session the transcript on disk and the agent's working view of the session are different documents. The transcript records what passed through. It doesn't record what the agent still had in front of it when it made the next edit.
+
+- Time. The same directory docs say Claude Code deletes transcripts once they're older than a retention period that defaults to 30 days.4 A committed diff doesn't expire. The transcript does, unless we do something about it.
+
+## Reading both, in order
+
+What we've settled on is a sequence, not a preference. The diff first, read as a whole, to learn what's true now. Then the transcript, to learn why it's true and what it cost: the versions that lost, the correction that changed direction. Then the step the research keeps pointing at. Write the change description. Tao's participants said the rationale was easy to get when the description was good and baffling when it wasn't.2 We have one document that holds the rationale and one that holds the result. The description is where they meet, and it's the only one of the three that will still be there when the transcript has aged out.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps and tells each session back as a list of moves. Each move records what you did, what the agent did with it, what that meant technically, how it turned out, and how you responded, with the outcome judged from the record rather than from tone. It's a reading of the transcript, built to sit beside the diff.
+
+## Sources
+
+- Git project. git-diff documentation. Git source repository, Documentation/git-diff.adoc.
+
+- Yida Tao, Yingnong Dang, Tao Xie, Dongmei Zhang and Sunghun Kim. How Do Software Engineers Understand Code Changes? An Exploratory Study in Industry. Proceedings of the ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE 2012), November 2012.
+
+- Alberto Bacchelli and Christian Bird. Expectations, Outcomes, and Challenges of Modern Code Review. Proceedings of the International Conference on Software Engineering (ICSE 2013), IEEE, May 2013.
+
+- Anthropic. Explore the .claude directory, section "Application data". Claude Code documentation.
+
+- Anthropic. Manage sessions. Claude Code documentation.
+
+- Anthropic. Explore the context window, section "What survives compaction". Claude Code documentation.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
 
 ← BlogHow it works →
 

@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- Reading the diff versus reading the transcript: what each one hides
 - Bikeshedding with an agent: why the easy decision eats the session
 
 ## Citations: real, accurate, live sources, footnoted, always
