@@ -6,7 +6,14 @@
     <atom:link href="https://codecartographer.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Short, cited articles from Team Cartographer on working with coding agents, with sources.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 15:06:55 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 15:10:12 GMT</lastBuildDate>
+    <item>
+      <title>Bikeshedding with an agent: why the easy decision eats the session</title>
+      <link>https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session</link>
+      <guid isPermaLink="true">https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Kamp's 1999 bike shed email, a Microsoft code review study, the Go team's case for gofmt and Anthropic's docs on the small decision that eats an agent session.</description>
+    </item>
     <item>
       <title>Reading the diff versus reading the transcript: what each one hides</title>
       <link>https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript</link>

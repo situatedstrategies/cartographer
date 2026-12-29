@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session",
+      "url": "https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session",
+      "title": "Bikeshedding with an agent: why the easy decision eats the session",
+      "summary": "Kamp's 1999 bike shed email, a Microsoft code review study, the Go team's case for gofmt and Anthropic's docs on the small decision that eats an agent session.",
+      "date_published": "2026-12-29T12:00:00Z",
+      "date_modified": "2026-12-29T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript",
       "url": "https://codecartographer.dev/blog/reading-the-diff-versus-reading-the-transcript",
       "title": "Reading the diff versus reading the transcript: what each one hides",

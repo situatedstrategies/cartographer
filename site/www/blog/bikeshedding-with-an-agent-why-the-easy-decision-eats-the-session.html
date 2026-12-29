@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikeshedding with an agent: why the easy decision eats the session</title>
+<meta name="description" content="Kamp's 1999 bike shed email, a Microsoft code review study, the Go team's case for gofmt and Anthropic's docs on the small decision that eats an agent session.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session">
+<meta property="og:title" content="Bikeshedding with an agent: why the easy decision eats the session">
+<meta property="og:description" content="Kamp's 1999 bike shed email, a Microsoft code review study, the Go team's case for gofmt and Anthropic's docs on the small decision that eats an agent session.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bikeshedding with an agent: why the easy decision eats the session","description":"Kamp's 1999 bike shed email, a Microsoft code review study, the Go team's case for gofmt and Anthropic's docs on the small decision that eats an agent session.","url":"https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session","mainEntityOfPage":"https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Bikeshedding with an agent: why the easy decision eats the session","item":"https://codecartographer.dev/blog/bikeshedding-with-an-agent-why-the-easy-decision-eats-the-session"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Bikeshedding with an agent: why the easy decision eats the session</h1>
+  <p class="lead">In 1999 a FreeBSD developer explained why a small change to a sleep command drew weeks of argument while harder problems went quiet. The pattern he named has a new home: the agent session, where the decision anyone could make is the one that gets made, remade and discussed until the context is gone, and the hard change goes through on the assumption that somebody checked. What Kamp's email, a Microsoft study of review comments, the Go team's case for gofmt and Anthropic's docs say about it.</p>
+  <p class="meta">By Team Cartographer · December 29th 2026 · 5 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The shed and the reactor</h2>
+  <p class="sub">On October 2nd 1999 Poul-Henning Kamp sent an email to the FreeBSD committers and hackers lists. The trigger was a thread about whether the sleep command should accept fractional seconds, which he said had <a href="https://github.com/comp500/attack-of-the-bikeshed" rel="noopener">pestered their lives for many days, probably already a couple of weeks</a>. The proposal was well thought out, he wrote, and broke nothing. He called the thread the most blatant example of a bike shed discussion FreeBSD had ever had.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The bike shed came from C. Northcote Parkinson's book <em>Parkinson's Law</em>, and Kamp retold its example. A board of directors will approve a multi-million dollar atomic power plant, but a proposal to build a bike shed gets tangled in endless discussion. The plant is so vast, so expensive and so complicated that people can't grasp it, so rather than try, they <a href="https://github.com/comp500/attack-of-the-bikeshed" rel="noopener">fall back on the assumption that somebody else checked all the details</a>. A bike shed, anyone can build over a weekend. So somebody will seize the chance to show they're paying attention, that they're here.<sup><a href="#fn1">1</a></sup> The FreeBSD FAQ still carries the entry and sums it up in a line: <a href="https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/books/faq/_index.adoc" rel="noopener">the amount of noise generated by a change is inversely proportional to the complexity of the change</a>.<sup><a href="#fn2">2</a></sup></p>
+
+  <h2>A session of two is still a committee</h2>
+  <p class="sub">There's no board in an agent session, just one person and one agent. The pattern shows up anyway, because it was never about the size of the room, only about which decisions are cheap to have an opinion on.</p>
+  <p class="sub">The task has a hard part and an easy part. The hard part is the migration, or the data model change that touches eleven files. The easy part is what to call the helper, whether the config is YAML or TOML, how the log line is worded. The hard part scrolls past and gets a nod, because reading it properly would take twenty minutes and the tests pass. The easy part gets three rounds of correction, each a full turn, because everyone in the room knows what a good name looks like. By the end the session is mostly about the shed, and the reactor went through on the assumption that somebody checked.</p>
+  <p class="sub">Both halves of Parkinson's mechanism apply. The shed half wastes the session. The reactor half is the dangerous one: the change that most needed a careful reader got the least, for the reason Kamp named. It was too big to grasp quickly, so it was assumed sound.</p>
+
+  <h2>Where review attention actually goes</h2>
+  <p class="sub">In 2015 Jacek Czerwonka, Michaela Greiler and Jack Tilford reported on code review at Microsoft. Contrary to the often stated primary goal of code review, they wrote, reviews often don't find the functionality defects that should block a submission. <a href="https://www.microsoft.com/en-us/research/publication/code-reviews-do-not-find-bugs-how-the-current-code-review-best-practice-slows-us-down/" rel="noopener">Only about 15 percent of reviewer comments indicated a possible defect</a>, and far fewer a blocking one. Feedback about long-term maintainability made up a much larger share, at least half of all comments.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">Some of that maintainability feedback is the most valuable thing a reviewer gives, and some of it is the colour of the shed. The study doesn't split them. What it does show is where the attention went: mostly not to the defects that should have stopped the change. The same paper found that the usefulness of review feedback falls as a review grows, noticeably from <a href="https://www.microsoft.com/en-us/research/publication/code-reviews-do-not-find-bugs-how-the-current-code-review-best-practice-slows-us-down/" rel="noopener">20 or more changed files</a>.<sup><a href="#fn3">3</a></sup> The bigger the reactor, the less anyone reads it.</p>
+
+  <h2>Decide the shed's colour once</h2>
+  <p class="sub">The Go team's answer to one class of shed was to stop discussing it. In January 2013 Andrew Gerrand wrote on the Go blog that gofmt'd code is <a href="https://go.dev/blog/gofmt" rel="noopener">uncontroversial: never have a debate about spacing or brace position ever again</a>. A survey of Go packages in the wild had found about 70 percent already formatted to gofmt's rules.<sup><a href="#fn4">4</a></sup> It isn't anyone's favourite style. It's the end of the conversation about style.</p>
+  <p class="sub">An agent session has the same move, and the vendor's docs say where it goes. Anthropic's documentation for Claude Code says a project CLAUDE.md is for <a href="https://code.claude.com/docs/en/memory" rel="noopener">build and test commands, coding standards, architectural decisions, naming conventions, and common workflows</a>, and should be treated as the place you write down what you'd otherwise re-explain. One of the listed moments to add to it is when you type the same correction into chat that you typed last session. The docs' own example of a concrete instruction is "Use 2-space indentation" rather than "Format code properly".<sup><a href="#fn5">5</a></sup> And for anything that must run at a fixed point, such as before every commit or after each file edit, the docs say to write it as a hook, which <a href="https://code.claude.com/docs/en/memory" rel="noopener">applies regardless of what Claude decides to do</a>.<sup><a href="#fn5">5</a></sup> A formatter in a hook is gofmt's answer again.</p>
+  <p class="sub">So the rule for the shed is simple. The second time a session corrects the same small thing, it's no longer a prompt. It's a line in the instruction file, or a tool in a hook. Decide the colour once, where every future session can read it.</p>
+
+  <h2>Spend the attention on the reactor</h2>
+  <p class="sub">The other half takes more discipline, because it means reading the thing you'd rather assume was checked. When a change has a hard part and an easy part, read the hard part first and leave the names for last, or for the formatter. Ask for the hard part on its own, in a change small enough to read as a whole; the Microsoft data says feedback gets less useful as the review grows.<sup><a href="#fn3">3</a></sup> And notice the assumption. "The agent probably checked" is the same sentence as "somebody else checked all the details", and Parkinson's board was wrong about it too.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and tells each session back as a list of moves, with marks for decisions, questions, dead ends, fixes, artifacts, pivots and insights. How many moves went to the shed, and how few went to the reactor, is one of the plainer things a map shows.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Poul-Henning Kamp. <a href="https://github.com/comp500/attack-of-the-bikeshed" rel="noopener">A bike shed (any colour will do) on greener grass...</a>. Email to the FreeBSD committers and hackers lists, October 2nd 1999, mirrored copy on GitHub.</li>
+    <li id="fn2">The FreeBSD Documentation Project. <a href="https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/books/faq/_index.adoc" rel="noopener">FreeBSD Frequently Asked Questions, entry "Why should I care what color the bikeshed is?"</a>. Source file documentation/content/en/books/faq/_index.adoc in the freebsd-doc repository.</li>
+    <li id="fn3">Jacek Czerwonka, Michaela Greiler and Jack Tilford. <a href="https://www.microsoft.com/en-us/research/publication/code-reviews-do-not-find-bugs-how-the-current-code-review-best-practice-slows-us-down/" rel="noopener">Code Reviews Do Not Find Bugs. How the Current Code Review Best Practice Slows Us Down</a>. Proceedings of the International Conference on Software Engineering (ICSE 2015), IEEE, May 2015.</li>
+    <li id="fn4">Andrew Gerrand. <a href="https://go.dev/blog/gofmt" rel="noopener">go fmt your code</a>. The Go Blog, January 23rd 2013.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/memory" rel="noopener">How Claude remembers your project</a>, sections "When to add to CLAUDE.md", "Set up a project CLAUDE.md", "Write effective instructions" and "Claude isn't following my CLAUDE.md". Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
