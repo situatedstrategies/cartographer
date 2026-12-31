@@ -54,7 +54,6 @@ When the queue runs low, add new topics that fit the pillars and target real
 search phrases people use. Never repeat a topic an existing post already
 covers.
 
-- The XY problem: asking a coding agent for the fix instead of the problem
 - Survivorship bias when you only reread the sessions that shipped
 - Not invented here when an agent writes what a library already does
 - Cognitive load and the agent's wall of text: what to read first

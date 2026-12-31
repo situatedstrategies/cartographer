@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The XY problem: asking a coding agent for the fix, not the problem</title>
+<meta name="description" content="Raymond and Moen's essay, a study of Copilot's two modes and Anthropic's docs on what happens when the prompt names the step and leaves out the goal.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem">
+<meta property="og:title" content="The XY problem: asking a coding agent for the fix, not the problem">
+<meta property="og:description" content="Raymond and Moen's essay, a study of Copilot's two modes and Anthropic's docs on what happens when the prompt names the step and leaves out the goal.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The XY problem: asking a coding agent for the fix, not the problem","description":"Raymond and Moen's essay, a study of Copilot's two modes and Anthropic's docs on what happens when the prompt names the step and leaves out the goal.","url":"https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem","mainEntityOfPage":"https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"The XY problem: asking a coding agent for the fix, not the problem","item":"https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>The XY problem: asking a coding agent for the fix, not the problem</h1>
+  <p class="lead">Describe the goal, not the step, wrote Eric Raymond and Rick Moen. A coding agent doesn't ask you to define the problem; it builds the step you named. What Raymond and Moen's essay, a 2023 study of how programmers use Copilot and Anthropic's own documentation say about the prompt that has an X and no Y.</p>
+  <p class="meta">By Team Cartographer · December 31st 2026 · 5 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>Begin with the goal</h2>
+  <p class="sub">In <em>How To Ask Questions The Smart Way</em>, Eric Raymond and Rick Moen made the advice a section heading: describe the goal, not the step. <a href="https://github.com/sapbmw/smart-questions/blob/master/smart-questions.html" rel="noopener">If you are trying to find out how to do something, begin by describing the goal</a>, and only then describe the particular step towards it that you're blocked on. People who need help, they wrote, often have a high-level goal in mind and get stuck on what they think is one particular path towards it. They come for help with the step, but don't realize that the path is wrong.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">Their example is a colour picker. The weak question asks how to make FooDraw's picker accept a hexadecimal RGB value. The smart one says what the person is actually trying to do, replace the colour table on an image with values of their choosing, and only then mentions that editing each table slot is the one route they can see, and that the picker won't take a hex value. The second version, they wrote, <a href="https://github.com/sapbmw/smart-questions/blob/master/smart-questions.html" rel="noopener">allows an answer that suggests a tool better suited to the task</a>.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The same essay lists "How can I use X to do Y?" among the questions not to ask. If what you want is to do Y, the answer goes, ask that without presupposing a method that may not be appropriate. Questions of that form often come from someone who isn't merely ignorant about X, but <a href="https://github.com/sapbmw/smart-questions/blob/master/smart-questions.html" rel="noopener">confused about what problem Y they are solving and too fixated on the details of their particular situation</a>.<sup><a href="#fn1">1</a></sup> That's the XY problem. X is the step you asked about. Y is the goal you didn't mention.</p>
+
+  <h2>An agent doesn't ask you to define the problem</h2>
+  <p class="sub">On a mailing list the XY question had a natural brake. Raymond and Moen's advice to the people answering was blunt: it's generally best to ignore such people until they define their problem better.<sup><a href="#fn1">1</a></sup> Someone might ask why you wanted that, or nobody would answer, and either way you'd end up back at Y.</p>
+  <p class="sub">A coding agent takes the brake off. Ask it to strip the last three characters off a filename with a regex and it writes you a very good regex. Anthropic's documentation for Claude Code says Claude <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">tends to read a request conservatively and build the smallest thing that satisfies it, since it can't see how much you were hoping for</a>.<sup><a href="#fn3">3</a></sup> It means the step you named is the step you get, and the goal you never typed is never weighed against it. The answer that suggests a better tool was the whole point of the FooDraw example. An agent that was only told about the colour picker has no way to give it.</p>
+  <p class="sub">The pattern is easy to miss because a prompt that names the mechanism sounds precise. Often it comes from someone who has already made the one decision they were least equipped to make, and is now asking for help with the easy part.</p>
+
+  <h2>Acceleration when you needed exploration</h2>
+  <p class="sub">A 2023 study gives us a vocabulary for this. Shraddha Barke, Michael James and Nadia Polikarpova watched 20 programmers work with GitHub Copilot and built a grounded theory of the interaction. Their main finding was that it's bimodal. In <a href="https://www.microsoft.com/en-us/research/publication/grounded-copilot-how-programmers-interact-with-code-generating-models/" rel="noopener">acceleration mode, the programmer knows what to do next and uses Copilot to get there faster</a>; in exploration mode, the programmer is unsure how to proceed and uses it to explore their options.<sup><a href="#fn2">2</a></sup></p>
+  <p class="sub">The XY problem, on our reading, is a mode mismatch. You're in exploration territory, because the right approach is exactly what you haven't worked out, but you prompt as if you were accelerating, because you've picked a step and want it done. The agent obliges, fast. Speed in the wrong mode gets you to the wrong place sooner.</p>
+
+  <h2>What the docs say to put in the prompt</h2>
+  <p class="sub">The vendor advice lines up with the essay. Anthropic's best-practices page says that if you <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">name the file, describe the symptom, and say what "fixed" looks like up front, you usually save yourself a round of corrections later</a>. Its own before-and-after turns "fix the login bug" into a report that users see login fail after the session times out, a pointer at the token refresh code, and an instruction to write a failing test first.<sup><a href="#fn3">3</a></sup> Symptom, then where to look, then what done means. The symptom is Y. The step comes second.</p>
+  <p class="sub">The page also covers not knowing Y yet. Rather than working it all out before you prompt, it suggests asking Claude to <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">interview you until it could write the spec</a>, then starting a fresh session to build from that file.<sup><a href="#fn3">3</a></sup> That's the mailing list's probing question, requested up front. It's also an admission that the problem isn't defined yet, which is the one thing the XY asker never says.</p>
+
+  <h2>Catching it in your own prompts</h2>
+  <p class="sub">Two questions are worth asking before sending a prompt that names a mechanism. First, could the agent tell from this prompt what it would mean for the change to be wrong? "Add a retry" can't be wrong. "Users see a timeout on the second upload" can. Second, did we write down what we think is causing the problem instead of what we saw? Raymond and Moen had a section for that too: <a href="https://github.com/sapbmw/smart-questions/blob/master/smart-questions.html" rel="noopener">it's not useful to tell hackers what you think is causing your problem</a>.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">None of this means never naming the step. If you know the approach and only want it executed, say so. The docs make a similar point: a preference between two reasonable approaches can't be read from the code, so if you care which one gets picked, say so up front.<sup><a href="#fn3">3</a></sup> The problem isn't that X is in the prompt. It's that Y isn't.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads every prompt in a session for the act it performs and what it anchors to: files, symbols, errors, pasted code. A turn that starts with "no, I meant…" marks the previous move as having gone wrong for you, even if the code ran. A run of prompts anchored to a mechanism, each followed by a repair, is what an XY session looks like on the map, and easier to see from outside the session than from inside it.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Eric Steven Raymond and Rick Moen. <a href="https://github.com/sapbmw/smart-questions/blob/master/smart-questions.html" rel="noopener">How To Ask Questions The Smart Way</a>, revision 3.10, May 21st 2014, sections "Describe the goal, not the step", "Describe the problem's symptoms, not your guesses" and "Questions Not To Ask". Mirrored copy on GitHub; the original is published at catb.org.</li>
+    <li id="fn2">Shraddha Barke, Michael James and Nadia Polikarpova. <a href="https://www.microsoft.com/en-us/research/publication/grounded-copilot-how-programmers-interact-with-code-generating-models/" rel="noopener">Grounded Copilot: How Programmers Interact with Code-Generating Models</a>. OOPSLA 2023, October 2023. Listing and abstract on Microsoft Research.</li>
+    <li id="fn3">Anthropic. <a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Best practices for Claude Code</a>, sections "Tell Claude what it can't see", "Write a specific prompt" and "Brainstorm with Claude first". Claude Code documentation.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>
