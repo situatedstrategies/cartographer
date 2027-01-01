@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2443535982979230"
+     crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survivorship bias when you only reread the sessions that shipped</title>
+<meta name="description" content="Wald's 1943 memoranda, Rosenthal's file drawer and Anthropic's docs on what shipped sessions can't teach you once the abandoned ones are gone.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped">
+<meta property="og:title" content="Survivorship bias when you only reread the sessions that shipped">
+<meta property="og:description" content="Wald's 1943 memoranda, Rosenthal's file drawer and Anthropic's docs on what shipped sessions can't teach you once the abandoned ones are gone.">
+<meta property="og:image" content="https://codecartographer.dev/icon.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/site.css">
+<script src="/motion.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Survivorship bias when you only reread the sessions that shipped","description":"Wald's 1943 memoranda, Rosenthal's file drawer and Anthropic's docs on what shipped sessions can't teach you once the abandoned ones are gone.","url":"https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped","mainEntityOfPage":"https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en","author":{"@type":"Organization","name":"Team Cartographer"},"publisher":{"@id":"https://situatedstrategies.org/#organization"},"isPartOf":{"@type":"Blog","url":"https://codecartographer.dev/blog/","name":"The Cartographer blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cartographer","item":"https://codecartographer.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codecartographer.dev/blog/"},{"@type":"ListItem","position":3,"name":"Survivorship bias when you only reread the sessions that shipped","item":"https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped"}]}</script>
+</head>
+<body><div class="wrap">
+<nav><a class="brand" href="/"><img src="/logo.png" alt="" width="40" height="40">Cartographer</a><a href="/install">Install</a><a href="/claude-code">In Claude Code</a><a href="/commands">Commands</a><a href="/how-it-works">How it works</a><a href="/questions">Questions</a><a href="/blog/" class="on">Blog</a><a class="ext" href="/demo.html" target="_blank" rel="noopener">See a map</a></nav>
+
+<header>
+  <div class="eyebrow"><a href="/blog/">Blog</a></div>
+  <h1>Survivorship bias when you only reread the sessions that shipped</h1>
+  <p class="lead">The damage on the bombers that came home told Abraham Wald about the planes that didn't. The sessions you reread are the ones that shipped. What Wald's memoranda, Rosenthal's file drawer problem, a study of abandoned pull requests and Anthropic's own documentation say about lessons drawn from survivors.</p>
+  <p class="meta">By Team Cartographer · January 1st 2027 · 5 minute read</p>
+</header>
+<main>
+
+<section>
+  <h2>The planes that came back</h2>
+  <p class="sub">The story most of us know goes like this. During the Second World War, the military looked at the bullet holes on bombers that made it home and wanted to armour the places that were hit most. A statistician said the opposite: armour the places with no holes, because a plane hit there didn't come back. The statistician was Abraham Wald, and there's a real document behind the story. In 1943, at the Statistical Research Group at Columbia University, Wald wrote a series of memoranda titled <a href="https://apps.dtic.mil/sti/pdfs/ADA091073.pdf" rel="noopener">A Method of Estimating Plane Vulnerability Based on Damage of Survivors</a>, which the Center for Naval Analyses reprinted in 1980.<sup><a href="#fn1">1</a></sup></p>
+  <p class="sub">The title is the whole idea. The data was the damage on planes that returned from missions, and the question was how vulnerable each part of a plane was. Bill Casselman, in a 2016 column for the American Mathematical Society, compared the legend with the record and found <a href="https://www.ams.org/publicoutreach/feature-column/fc-2016-06" rel="noopener">very little evidence for the best bits</a>. What the memoranda offer, he wrote, is a way to estimate the damage on the planes that never returned.<sup><a href="#fn2">2</a></sup> The legend has Wald pointing at an armour plate. The record has him doing something harder: reasoning carefully about the data he'd never get to see.</p>
+
+  <h2>The sessions that came back</h2>
+  <p class="sub">We've noticed we do the bomber thing with our own agent sessions. When a feature ships, we go back through the session that built it. We see where the agent misread the spec, where we corrected it, where a test failed twice before passing. We draw lessons: be more specific about that module, ask for the test first. Those lessons are real. They're also drawn entirely from sessions that survived.</p>
+  <p class="sub">Every mistake we find in a shipped session is, by definition, a mistake a session can recover from. The agent misread the spec and we caught it. The test failed and we fixed it. What we never see in that pile is the damage that brings a session down: the wrong assumption nobody caught, the rewrite that quietly broke something else, the two hours that ended with closing the terminal. Those live in the sessions we didn't ship, and we don't reread those.</p>
+  <p class="sub">So the lessons skew. We end up with a detailed theory of the recoverable problems and nearly nothing about the fatal ones. That's Wald's problem turned around: looking at the holes in the survivors and concluding that's where the danger is.</p>
+
+  <h2>The file drawer</h2>
+  <p class="sub">Psychology has a name for the same shape. In 1979 Robert Rosenthal described what he called the file drawer problem, and put its extreme form bluntly: <a href="https://pages.ucsd.edu/~cmckenzie/Rosenthal1979PsychBulletin.pdf" rel="noopener">the journals are filled with the 5% of the studies that show Type I errors, while the file drawers back at the lab are filled with the 95% of the studies that show nonsignificant results</a>.<sup><a href="#fn3">3</a></sup> The fundamental idea, he wrote, is to calculate how many studies averaging null results would have to be sitting in the file drawers before the overall result fell to a chosen level of significance.<sup><a href="#fn3">3</a></sup></p>
+  <p class="sub">We like that move because it's a question you can ask about your own work. Suppose you've concluded from five shipped sessions that the agent handles the database layer well. How many abandoned sessions touching the database would it take to change your mind? If the honest answer is "two", go and count them.</p>
+
+  <h2>The drawer empties itself</h2>
+  <p class="sub">Counting is harder than it sounds, because the drawer has a timer on it. Anthropic's documentation for Claude Code says session transcripts under the projects directory are <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">deleted once they're older than the cleanup period, which defaults to 30 days</a>.<sup><a href="#fn4">4</a></sup> The shipped session leaves a commit behind, and git puts no timer on it. The abandoned session leaves only a transcript, and the transcript has a month to live.</p>
+  <p class="sub">The smaller dead ends go the same way. When you rewind inside a session, the docs say <a href="https://code.claude.com/docs/en/checkpointing" rel="noopener">the messages you rewound past stay in the session's transcript until the retention sweep deletes it</a>.<sup><a href="#fn5">5</a></sup> When you clear a conversation, Claude Code <a href="https://code.claude.com/docs/en/sessions" rel="noopener">saves the previous session and you can resume it</a>; when you branch one, the original is unchanged on disk and stays in the session picker.<sup><a href="#fn6">6</a></sup> Nothing is thrown away on the spot. It's all there, for thirty days, in a folder the shipped code never needs you to open.</p>
+  <p class="sub">That's the mechanism of the bias, and it isn't anyone's fault. The failures are in a drawer that tidies itself, while the successes are in a drawer that doesn't.</p>
+
+  <h2>Abandoned work looks different</h2>
+  <p class="sub">You might hope the failed sessions look like the shipped ones with a worse ending, so the lessons transfer anyway. The evidence from code review says otherwise. A 2022 study of contributor-abandoned pull requests across ten large open source projects found that <a href="https://arxiv.org/abs/2110.15447" rel="noopener">abandoned pull requests are usually more complex, their contributors are usually less experienced, and their review process is usually lengthier</a> than the ones that weren't abandoned.<sup><a href="#fn7">7</a></sup> Studying only the merged pull requests wouldn't have shown that. Studying only the shipped sessions won't either.</p>
+
+  <h2>A reading habit</h2>
+  <p class="sub">Here's what we've started doing. For every shipped session we reread, we open one that didn't ship, before the month runs out. We read it with Wald's question rather than the legend's: not "what went wrong" but "which of these hits was survivable, and which one wasn't". Then we write a single line about it somewhere git keeps.</p>
+  <p class="sub">It isn't pleasant reading. That's rather the point. The sessions that are comfortable to revisit are the ones that have already told us everything they can.</p>
+
+  <h2>Where Cartographer fits</h2>
+  <p class="sub">Cartographer reads the session history your coding agent already keeps and files the map of each session under the git repo it belongs to, in its own store on your machine. It can map any past session, shipped or not, and backfill covers every past session of a repo. When a version is done, /complete lets you mark it shipped, partial or abandoned, say what actually happened, and get every session's moves judged against that outcome, with evidence from the record. The abandoned versions get the same reading as the shipped ones. That's the drawer we were trying to keep open.</p>
+</section>
+<section>
+  <h2 id="sources">Sources</h2>
+  <ol class="list">
+    <li id="fn1">Abraham Wald. <a href="https://apps.dtic.mil/sti/pdfs/ADA091073.pdf" rel="noopener">A Reprint of "A Method of Estimating Plane Vulnerability Based on Damage of Survivors"</a>. Statistical Research Group, Columbia University, 1943; reprinted as Center for Naval Analyses CRC 432, July 1980. Defense Technical Information Center, ADA091073.</li>
+    <li id="fn2">Bill Casselman. <a href="https://www.ams.org/publicoutreach/feature-column/fc-2016-06" rel="noopener">The Legend of Abraham Wald</a>. American Mathematical Society Feature Column, June 2016.</li>
+    <li id="fn3">Robert Rosenthal. <a href="https://pages.ucsd.edu/~cmckenzie/Rosenthal1979PsychBulletin.pdf" rel="noopener">The "file drawer problem" and tolerance for null results</a>. Psychological Bulletin, volume 86, number 3, pages 638 to 641, 1979. PDF copy hosted at UC San Diego.</li>
+    <li id="fn4">Anthropic. <a href="https://code.claude.com/docs/en/claude-directory" rel="noopener">Explore the .claude directory</a>, section "Cleaned up automatically". Claude Code documentation.</li>
+    <li id="fn5">Anthropic. <a href="https://code.claude.com/docs/en/checkpointing" rel="noopener">Checkpointing</a>, section "Delete rewound messages". Claude Code documentation.</li>
+    <li id="fn6">Anthropic. <a href="https://code.claude.com/docs/en/sessions" rel="noopener">Manage sessions</a>, sections "Branch a session" and "Manage context within a session". Claude Code documentation.</li>
+    <li id="fn7">SayedHassan Khatoonabadi, Diego Elias Costa, Rabe Abdalkareem and Emad Shihab. <a href="https://arxiv.org/abs/2110.15447" rel="noopener">On Wasted Contributions: Understanding the Dynamics of Contributor-Abandoned Pull Requests: A Mixed-Methods Study of 10 Large Open-Source Projects</a>. ACM Transactions on Software Engineering and Methodology, 2022. Abstract on arXiv, 2110.15447.</li>
+  </ol>
+  <p class="meta">Questions, or a topic you'd like us to dig into next? Reach out any time: <a href="mailto:mapit@codecartographer.dev">mapit@codecartographer.dev</a>. We read everything.</p>
+</section>
+
+<div class="next"><a href="/blog/">← Blog</a><a href="/how-it-works">How it works →</a></div>
+</main>
+<footer>
+  <span>Cartographer is made by <a href="https://situatedstrategies.org/" rel="noopener">Situated Strategies</a>.</span>
+  <a href="/about">About</a>
+  <a href="/privacy">Privacy</a>
+  <a href="/terms">Terms</a>
+  <a href="mailto:support@codecartographer.dev">support@codecartographer.dev</a>
+  <a href="mailto:mapit@codecartographer.dev">Send a map or feedback: mapit@codecartographer.dev</a>
+  <a href="https://github.com/situatedstrategies/cartographer">Source</a>
+  <a href="https://ko-fi.com/olivia_" target="_blank" rel="noopener">Support the Creator</a>
+  <a class="badge" href="https://peerpush.com/p/cartographer" target="_blank" rel="noopener"><img src="https://peerpush.com/p/cartographer/badge.png" alt="Cartographer on PeerPush" width="230"></a>
+</footer>
+</div><script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('olivia_', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Donate',
+    'floating-chat.donateButton.background-color': '#2f4a72',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body></html>

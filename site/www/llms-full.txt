@@ -2,7 +2,7 @@
 
 > An open source tool that reads the session history a coding agent keeps and turns it into a map of how a project was built. By Situated Strategies LLC.
 > Every page below is also served at its URL. This file is the same content in one place, for assistants and crawlers. See also /llms.txt for the short index.
-> Generated 2026-12-31.
+> Generated 2027-01-01.
 
 
 ---
@@ -3236,5 +3236,73 @@ Cartographer reads every prompt in a session for the act it performs and what it
 - Anthropic. Best practices for Claude Code, sections "Tell Claude what it can't see", "Write a specific prompt" and "Brainstorm with Claude first". Claude Code documentation.
 
 Questions, or a topic you'd like us to dig into next? Reach out any time: support@codecartographer.dev. We read everything.
+
+← BlogHow it works →
+
+---
+
+# Survivorship bias when you only reread the sessions that shipped
+URL: https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped
+Description: Wald's 1943 memoranda, Rosenthal's file drawer and Anthropic's docs on what shipped sessions can't teach you once the abandoned ones are gone.
+
+## The planes that came back
+
+The story most of us know goes like this. During the Second World War, the military looked at the bullet holes on bombers that made it home and wanted to armour the places that were hit most. A statistician said the opposite: armour the places with no holes, because a plane hit there didn't come back. The statistician was Abraham Wald, and there's a real document behind the story. In 1943, at the Statistical Research Group at Columbia University, Wald wrote a series of memoranda titled A Method of Estimating Plane Vulnerability Based on Damage of Survivors, which the Center for Naval Analyses reprinted in 1980.1
+
+The title is the whole idea. The data was the damage on planes that returned from missions, and the question was how vulnerable each part of a plane was. Bill Casselman, in a 2016 column for the American Mathematical Society, compared the legend with the record and found very little evidence for the best bits. What the memoranda offer, he wrote, is a way to estimate the damage on the planes that never returned.2 The legend has Wald pointing at an armour plate. The record has him doing something harder: reasoning carefully about the data he'd never get to see.
+
+## The sessions that came back
+
+We've noticed we do the bomber thing with our own agent sessions. When a feature ships, we go back through the session that built it. We see where the agent misread the spec, where we corrected it, where a test failed twice before passing. We draw lessons: be more specific about that module, ask for the test first. Those lessons are real. They're also drawn entirely from sessions that survived.
+
+Every mistake we find in a shipped session is, by definition, a mistake a session can recover from. The agent misread the spec and we caught it. The test failed and we fixed it. What we never see in that pile is the damage that brings a session down: the wrong assumption nobody caught, the rewrite that quietly broke something else, the two hours that ended with closing the terminal. Those live in the sessions we didn't ship, and we don't reread those.
+
+So the lessons skew. We end up with a detailed theory of the recoverable problems and nearly nothing about the fatal ones. That's Wald's problem turned around: looking at the holes in the survivors and concluding that's where the danger is.
+
+## The file drawer
+
+Psychology has a name for the same shape. In 1979 Robert Rosenthal described what he called the file drawer problem, and put its extreme form bluntly: the journals are filled with the 5% of the studies that show Type I errors, while the file drawers back at the lab are filled with the 95% of the studies that show nonsignificant results.3 The fundamental idea, he wrote, is to calculate how many studies averaging null results would have to be sitting in the file drawers before the overall result fell to a chosen level of significance.3
+
+We like that move because it's a question you can ask about your own work. Suppose you've concluded from five shipped sessions that the agent handles the database layer well. How many abandoned sessions touching the database would it take to change your mind? If the honest answer is "two", go and count them.
+
+## The drawer empties itself
+
+Counting is harder than it sounds, because the drawer has a timer on it. Anthropic's documentation for Claude Code says session transcripts under the projects directory are deleted once they're older than the cleanup period, which defaults to 30 days.4 The shipped session leaves a commit behind, and git puts no timer on it. The abandoned session leaves only a transcript, and the transcript has a month to live.
+
+The smaller dead ends go the same way. When you rewind inside a session, the docs say the messages you rewound past stay in the session's transcript until the retention sweep deletes it.5 When you clear a conversation, Claude Code saves the previous session and you can resume it; when you branch one, the original is unchanged on disk and stays in the session picker.6 Nothing is thrown away on the spot. It's all there, for thirty days, in a folder the shipped code never needs you to open.
+
+That's the mechanism of the bias, and it isn't anyone's fault. The failures are in a drawer that tidies itself, while the successes are in a drawer that doesn't.
+
+## Abandoned work looks different
+
+You might hope the failed sessions look like the shipped ones with a worse ending, so the lessons transfer anyway. The evidence from code review says otherwise. A 2022 study of contributor-abandoned pull requests across ten large open source projects found that abandoned pull requests are usually more complex, their contributors are usually less experienced, and their review process is usually lengthier than the ones that weren't abandoned.7 Studying only the merged pull requests wouldn't have shown that. Studying only the shipped sessions won't either.
+
+## A reading habit
+
+Here's what we've started doing. For every shipped session we reread, we open one that didn't ship, before the month runs out. We read it with Wald's question rather than the legend's: not "what went wrong" but "which of these hits was survivable, and which one wasn't". Then we write a single line about it somewhere git keeps.
+
+It isn't pleasant reading. That's rather the point. The sessions that are comfortable to revisit are the ones that have already told us everything they can.
+
+## Where Cartographer fits
+
+Cartographer reads the session history your coding agent already keeps and files the map of each session under the git repo it belongs to, in its own store on your machine. It can map any past session, shipped or not, and backfill covers every past session of a repo. When a version is done, /complete lets you mark it shipped, partial or abandoned, say what actually happened, and get every session's moves judged against that outcome, with evidence from the record. The abandoned versions get the same reading as the shipped ones. That's the drawer we were trying to keep open.
+
+## Sources
+
+- Abraham Wald. A Reprint of "A Method of Estimating Plane Vulnerability Based on Damage of Survivors". Statistical Research Group, Columbia University, 1943; reprinted as Center for Naval Analyses CRC 432, July 1980. Defense Technical Information Center, ADA091073.
+
+- Bill Casselman. The Legend of Abraham Wald. American Mathematical Society Feature Column, June 2016.
+
+- Robert Rosenthal. The "file drawer problem" and tolerance for null results. Psychological Bulletin, volume 86, number 3, pages 638 to 641, 1979. PDF copy hosted at UC San Diego.
+
+- Anthropic. Explore the .claude directory, section "Cleaned up automatically". Claude Code documentation.
+
+- Anthropic. Checkpointing, section "Delete rewound messages". Claude Code documentation.
+
+- Anthropic. Manage sessions, sections "Branch a session" and "Manage context within a session". Claude Code documentation.
+
+- SayedHassan Khatoonabadi, Diego Elias Costa, Rabe Abdalkareem and Emad Shihab. On Wasted Contributions: Understanding the Dynamics of Contributor-Abandoned Pull Requests: A Mixed-Methods Study of 10 Large Open-Source Projects. ACM Transactions on Software Engineering and Methodology, 2022. Abstract on arXiv, 2110.15447.
+
+Questions, or a topic you'd like us to dig into next? Reach out any time: mapit@codecartographer.dev. We read everything.
 
 ← BlogHow it works →

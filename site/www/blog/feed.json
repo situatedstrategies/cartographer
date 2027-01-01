@@ -13,6 +13,19 @@
   ],
   "items": [
     {
+      "id": "https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped",
+      "url": "https://codecartographer.dev/blog/survivorship-bias-when-you-only-reread-the-sessions-that-shipped",
+      "title": "Survivorship bias when you only reread the sessions that shipped",
+      "summary": "Wald's 1943 memoranda, Rosenthal's file drawer and Anthropic's docs on what shipped sessions can't teach you once the abandoned ones are gone.",
+      "date_published": "2027-01-01T12:00:00Z",
+      "date_modified": "2027-01-01T12:00:00Z",
+      "authors": [
+        {
+          "name": "Team Cartographer"
+        }
+      ]
+    },
+    {
       "id": "https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem",
       "url": "https://codecartographer.dev/blog/xy-problem-asking-a-coding-agent-for-the-fix-not-the-problem",
       "title": "The XY problem: asking a coding agent for the fix, not the problem",
